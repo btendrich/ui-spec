@@ -52,9 +52,19 @@ A new accent **must** meet the same contrast floors as the shipped presets, in b
 <section data-accent="copper">…</section>
 ```
 
-`data-accent` recolors the accent group, `--ui-color-link`, and `--ui-color-selected` in that subtree. It does not change surfaces or status colors. Inside a light theme the light accent values win. Inside a dark theme the dark accent values win. Those aliases are declared on the accent selector so the subtree does not keep the page accent.
+`data-accent` recolors the accent group, `--ui-color-link`, and `--ui-color-selected` in that subtree. It does not change surfaces or status colors. The nearest `data-theme` ancestor chooses the accent values:
 
-A custom preset sets the same seven custom properties, for dark and for light, and repeats the link and selected aliases. Copy the shape of `[data-accent="copper"]` in `tokens/tokens.css`. Do not publish a preset until `npx ui-spec-contrast` (extended with that preset) passes. In this repo that command is `node scripts/contrast.mjs`.
+| Nesting | Accent values |
+| --- | --- |
+| Light page, dark panel, copper section | Dark copper |
+| Dark page, light panel, copper section | Light copper |
+| `data-theme` and `data-accent` on the same element | That element's theme |
+| Accent with no `data-theme` ancestor | Dark, the default theme |
+| `data-theme="system"` on `<html>` and a light preference | Light, until a `data-theme="dark"` descendant |
+
+`tokens/tokens.css` expresses this with `@scope`. Each theme's accent rules apply from that theme until the next opposite `data-theme`. `:scope` covers an accent on the theme element itself. A plain `[data-accent]` rule is the dark default. The link and selected aliases are declared on the accent selector so the subtree does not keep the page accent.
+
+A custom preset sets the same seven custom properties, for dark and for light, and repeats the link and selected aliases, in the default rule and in each `@scope`. Copy the copper rules in `tokens/tokens.css`. Do not publish a preset until `npx ui-spec-contrast` (extended with that preset) passes. In this repo that command is `node scripts/contrast.mjs`.
 
 ## Naming
 
@@ -72,7 +82,7 @@ In the JSON file:
 - A token's `$value` is the dark theme and the compact density.
 - `$extensions.mode.light` is the light value.
 - `$extensions.density.comfortable` is the comfortable value.
-- `{path.to.token}` is an alias. In CSS it becomes `var(--ui-…)`. The generator also repeats that declaration on `[data-theme]` and, when the alias points at the accent, on `[data-accent]`, so a nested scope resolves it.
+- `{path.to.token}` is an alias. In CSS it becomes `var(--ui-…)`. The generator also repeats that declaration on `[data-theme]` and, when the alias points at the accent, inside each accent `@scope`, so the nearest theme resolves it.
 
 Groups follow the [W3C Design Tokens](https://www.designtokens.org/tr/drafts/format/) style: `$type`, `$value`, `$description`, and `$extensions`.
 

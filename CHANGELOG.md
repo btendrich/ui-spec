@@ -14,4 +14,5 @@ First stable release of the UI specification and design tokens.
 - WCAG 2.2 AA contrast pairs for both themes, checked by `scripts/contrast.mjs`.
 - Self-contained HTML samples.
 - Alias tokens are declared again on `data-theme` and `data-accent`, so a nested scope resolves link, selected, disabled text, chart colors, and the sequential ramp.
+- The nearest `data-theme` chooses accent colors. Light, then dark, then copper uses the dark copper. Dark, then light, then copper uses the light copper. An element that sets both attributes follows its own theme.
 - Light surfaces step from inset through surface 3. Each higher step is lighter.
