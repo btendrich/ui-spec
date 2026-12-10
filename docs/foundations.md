@@ -108,11 +108,14 @@ Info is blue. The brand accent is not blue. Do not use info as the accent, and d
 
 A set of statuses an app invents (a workflow, a record state) **must** follow this pattern:
 
-1. Every status has a distinct hue and a distinct icon. Text or an icon is always present. Color is never the only signal.
-2. Hues come from different categorical slots in [Data visualization](visualization.md), or from the shipped success / warning / danger / info hues. Two statuses **must not** share a hue. Two ambers are not allowed.
+1. Every status has a distinct hue and a distinct icon, except the danger pair in rule 2. Text or an icon is always present. Color is never the only signal.
+2. Hues come from different categorical slots in [Data visualization](visualization.md), or from the shipped success / warning / danger / info hues. Two statuses **must not** share a hue. The exception: two statuses **may** share the danger hue when both mean a person still has to act, and each has its own word and its own icon.
 3. If two labels are the same state at a different time ("confirmed" now, "completed" later), they share the hue and the icon. The label carries the tense. Record that in the [glossary](voice.md).
 4. Each status defines, per theme, the same slots as the shipped statuses: subtle, fg, border, solid, contrast. Solid text is at least 4.5:1. `fg` is at least 4.5:1 on surfaces 0–3 and on subtle. The solid and the border are at least 3:1 on surface 1.
-5. A source qualifier ("Automatic", "Manual") is a separate word. It is omitted for an audience that does not use it. Do not glue it on as `(auto)`.
+5. A source qualifier is the form the glossary records for that audience. An app **may** use "(manual)" and "(auto)". A second audience **may** omit them. See [Voice](voice.md).
+6. A second fact on top of a status (a conflict, a warning) is an overlay, not a second fill. Use a 2px outline in the status border color, or a static hatch of 1px diagonal stripes in `--ui-color-border-strong` over the status fill. Keep the status word and icon. A pulse is not the overlay. The hatch and the outline stay visible when reduced motion is on.
+
+An accent **may** share a hue with a status only when that status always shows its word or its icon. See [Theming](theming.md#accent). The focus ring stays off the accent.
 
 ## Typography
 

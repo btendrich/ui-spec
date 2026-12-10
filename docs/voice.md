@@ -37,7 +37,7 @@ Do not blame the user. Do not say only "Invalid" or "Error".
 
 Each app keeps its own glossary. One word per concept, per audience. The same status **must not** have two names in one audience. A second audience (a phone app, a customer) **may** use a different word if that word is in its own column.
 
-A source qualifier is the word "Automatic" or "Manual", not a parenthetical suffix. Omit it for an audience that does not use the distinction.
+A source qualifier is one form per audience, recorded in that audience's glossary. An app **may** define the parentheticals "(manual)" and "(auto)" as the desk form. A second audience **may** omit them. Do not use two forms for the same qualifier in one audience.
 
 ```markdown
 # Glossary
@@ -47,6 +47,7 @@ A source qualifier is the word "Automatic" or "Manual", not a parenthetical suff
 | The place a person works | workspace | workspace | project |
 | The person who signs in | member | member | user |
 | The thing they are editing | record | record | item, object |
+| Who set a status | "(manual)" or "(auto)" | omit | a second wording for the same source |
 ```
 
 The row "say workspace, never project" is the template. Replace the rows with the app's words. Do not leave two words in use for one concept.

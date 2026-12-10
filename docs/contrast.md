@@ -146,6 +146,12 @@ Sequential steps are one ramp. Step 0 must clear 3:1 on the dark chart surface. 
 | text.secondary on surface.inset + active | `#c0beb5` | `#1f1e1c` | 8.94 | 4.5 |
 | text.tertiary on surface.inset + hover | `#b0aea6` | `#1c1b19` | 7.75 | 4.5 |
 | text.tertiary on surface.inset + active | `#b0aea6` | `#1f1e1c` | 7.50 | 4.5 |
+| shade-ink-1 on shade-1 | `#211f1a` | `#9cd3c8` | 9.85 | 4.5 |
+| shade-ink-2 on shade-2 | `#211f1a` | `#72c0b0` | 7.75 | 4.5 |
+| shade-ink-3 on shade-3 | `#211f1a` | `#4ca996` | 5.82 | 4.5 |
+| shade-ink-4 on shade-4 | `#211f1a` | `#469b8a` | 4.95 | 4.5 |
+| shade-ink-5 on shade-5 | `#f7f6f3` | `#337164` | 5.27 | 4.5 |
+| shade-ink-6 on shade-6 | `#f7f6f3` | `#234d45` | 8.76 | 4.5 |
 
 ### UI boundaries (3:1)
 
@@ -332,6 +338,12 @@ Sequential steps are one ramp. Step 0 must clear 3:1 on the dark chart surface. 
 | text.secondary on surface.inset + active | `#4a4841` | `#d0cfc9` | 5.86 | 4.5 |
 | text.tertiary on surface.inset + hover | `#55534b` | `#d9d7d2` | 5.36 | 4.5 |
 | text.tertiary on surface.inset + active | `#55534b` | `#d0cfc9` | 4.94 | 4.5 |
+| shade-ink-1 on shade-1 | `#211f1a` | `#cee9e3` | 12.85 | 4.5 |
+| shade-ink-2 on shade-2 | `#211f1a` | `#a4d6cc` | 10.25 | 4.5 |
+| shade-ink-3 on shade-3 | `#211f1a` | `#79c3b4` | 8.06 | 4.5 |
+| shade-ink-4 on shade-4 | `#211f1a` | `#4ca996` | 5.82 | 4.5 |
+| shade-ink-5 on shade-5 | `#f7f6f3` | `#2f6a5e` | 5.81 | 4.5 |
+| shade-ink-6 on shade-6 | `#f7f6f3` | `#234d45` | 8.76 | 4.5 |
 
 ### UI boundaries (3:1)
 
@@ -394,4 +406,4 @@ Sequential steps are one ramp. Step 0 must clear 3:1 on the dark chart surface. 
 | 7 | `#284946` | 1.73 | 9.12 |
 | 8 | `#1b3331` | 1.27 | 12.42 |
 
-Checked 338 pairs. 338 passed. 0 failed.
+Checked 350 pairs. 350 passed. 0 failed.

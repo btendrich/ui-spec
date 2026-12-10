@@ -267,8 +267,8 @@
       let next = null;
       if (options.axis === "x" && event.key === "ArrowLeft") next = options.get() + (options.invert ? step : -step);
       if (options.axis === "x" && event.key === "ArrowRight") next = options.get() + (options.invert ? -step : step);
-      if (options.axis === "y" && event.key === "ArrowUp") next = options.get() - step;
-      if (options.axis === "y" && event.key === "ArrowDown") next = options.get() + step;
+      if (options.axis === "y" && event.key === "ArrowUp") next = options.get() + (options.invert ? step : -step);
+      if (options.axis === "y" && event.key === "ArrowDown") next = options.get() + (options.invert ? -step : step);
       if (event.key === "Home") next = options.min;
       if (event.key === "End") next = typeof options.max === "function" ? options.max() : options.max;
       if (event.key === "Enter") next = options.def;

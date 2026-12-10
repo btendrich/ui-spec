@@ -92,12 +92,12 @@ Text pairs must be at least 4.5:1. Large text and UI boundaries must be at least
 | Page | What it shows |
 | --- | --- |
 | [samples/index.html](samples/index.html) | Gallery |
-| [samples/foundations.html](samples/foundations.html) | Swatches, type, space, radius, elevation, z-index |
+| [samples/foundations.html](samples/foundations.html) | Swatches, shaded categories, type, space, radius, elevation, z-index |
 | [samples/buttons-controls.html](samples/buttons-controls.html) | Buttons, fields, checks, chips |
 | [samples/forms.html](samples/forms.html) | A form with validation, a dirty guard, and field widths |
 | [samples/tables.html](samples/tables.html) | Sort, resize, selection, empty / loading / error |
-| [samples/overlays.html](samples/overlays.html) | Modal, confirm, popover, menu, toasts |
-| [samples/app-shell.html](samples/app-shell.html) | Sidebar, main, resizable inspector |
+| [samples/overlays.html](samples/overlays.html) | Modal, workspace dialog, confirm, popover, menu, toasts |
+| [samples/app-shell.html](samples/app-shell.html) | Optional sidebar or top-bar nav, trailing or bottom inspector |
 | [samples/mobile.html](samples/mobile.html) | Phone frame, tab bar, list, sheet, swipe |
 
 Each page has a theme toggle and a density toggle. The choices persist in `localStorage` under `ui-spec.sample.*`.

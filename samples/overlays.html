@@ -52,6 +52,7 @@
       <h2>Open one</h2>
       <div class="row">
         <button type="button" class="btn btn-primary" id="open-modal">Edit note</button>
+        <button type="button" class="btn btn-secondary" id="open-workspace">Configure list</button>
         <button type="button" class="btn btn-danger" id="open-confirm">Delete shift</button>
         <button type="button" class="btn btn-secondary" id="open-popover">Legend</button>
         <button type="button" class="btn btn-secondary" id="open-menu">Actions</button>
@@ -78,6 +79,18 @@
         ],
       });
       dialog.dialog.querySelector("#note").dataset.initial = "true";
+    });
+
+    document.getElementById("open-workspace").addEventListener("click", () => {
+      UI.openDialog({
+        size: "workspace",
+        title: "Configure list",
+        body: `<div class="workspace-panes"><div class="pane"><strong>Columns</strong><p class="meta">Person</p><p class="meta">When</p><p class="meta">Status</p></div><div class="pane"><strong>Preview</strong><p>Adler, Mina</p><p class="tabular">2:00pm–6:00pm</p><p>Confirmed</p></div></div>`,
+        actions: [
+          { label: "Cancel", variant: "secondary" },
+          { label: "Save list", variant: "primary" },
+        ],
+      });
     });
 
     document.getElementById("open-confirm").addEventListener("click", () => {

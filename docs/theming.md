@@ -28,13 +28,23 @@ A nested element **may** set `data-theme` to reset that subtree. `data-theme="da
 | `data-density="compact"` or omitted | Desktop | 13px | 28–36px | 28px | 28px |
 | `data-density="comfortable"` | Phone | 16px | 44–48px | 48px | 44px |
 
+Table rows, list rows, and buttons keep those minimums. A dense track or timeline row **may** use `--ui-size-track-row` (24px) when all of these are true:
+
+- The row is a horizontal schedule or timeline grid, not a table or a list.
+- The row is not the primary tap target on a touch surface. The action lives on a control that meets the target minimum, or in the inspector.
+- Keyboard navigation moves through the rows. Arrow keys are enough. See [Tables](tables.md) and [Layout](layout.md).
+
+If the row itself is what a person taps, use `--ui-size-row`.
+
 An app **may** offer a per-user density toggle. It **must** persist the choice per user and **must** apply it by setting `data-density`. Touch surfaces **must** use comfortable density, or **must** otherwise keep input text at 16px and targets at 44px.
 
 ## Accent
 
-An app has one accent. It **may** recolor a section by setting `data-accent` on that section. Shipped presets are `teal` (the default), `forest`, and `copper`. An app **may** add a preset by defining the whole group below, for both themes.
+An app has one accent. It **may** recolor a section by setting `data-accent` on that section. A module or section switcher is that use: choosing a section sets `data-accent` for that subtree. Shipped presets are `teal` (the default), `forest`, and `copper`. An app **may** add a preset by defining the whole group below, for both themes.
 
-These tokens move together. The focus ring is not one of them.
+These tokens move together. The focus ring is not one of them. `--ui-color-focus-ring` stays the ring in every section. An accent **must not** recolor it.
+
+An accent **may** share a hue with a status only when that status always shows a word or an icon in the same view. A bare fill is not enough. If the status can appear as color alone, the accent uses a different hue. See [Foundations](foundations.md#app-defined-statuses).
 
 | Token | Role |
 | --- | --- |
