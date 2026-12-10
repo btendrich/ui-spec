@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-spec="1.0.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Overlays — UI Spec</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="samples.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var t = q.get("theme") || localStorage.getItem("ui-spec.sample.theme") || "dark";
+      var fallback = document.documentElement.getAttribute("data-default-density") || "compact";
+      var d = q.get("density") || localStorage.getItem("ui-spec.sample.density") || fallback;
+      if (t !== "light" && t !== "dark" && t !== "system") t = "dark";
+      if (d !== "compact" && d !== "comfortable") d = fallback;
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-density", d);
+    })();
+  </script>
+</head>
+<body>
+  <header class="specbar">
+    <a class="specbar-brand" href="index.html">UI Spec <span>1.0.0</span></a>
+    <nav class="specbar-nav" aria-label="Samples">
+      <a href="foundations.html">Foundations</a>
+      <a href="buttons-controls.html">Controls</a>
+      <a href="forms.html">Forms</a>
+      <a href="tables.html">Tables</a>
+      <a href="overlays.html" aria-current="page">Overlays</a>
+      <a href="app-shell.html">App shell</a>
+      <a href="mobile.html">Mobile</a>
+    </nav>
+    <div class="specbar-toggles">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="dark">Dark</button>
+        <button type="button" data-set-theme="light">Light</button>
+      </div>
+      <div class="seg" role="group" aria-label="Density">
+        <button type="button" data-set-density="compact">Compact</button>
+        <button type="button" data-set-density="comfortable">Comfortable</button>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <h1>Overlays</h1>
+      <p class="lead">A dialog traps focus and does not close when the scrim is clicked. A confirm names the object and starts on Cancel. Toasts stack at the bottom end, above the dialog layer.</p>
+    </div>
+    <section class="card stack">
+      <h2>Open one</h2>
+      <div class="row">
+        <button type="button" class="btn btn-primary" id="open-modal">Edit note</button>
+        <button type="button" class="btn btn-danger" id="open-confirm">Delete shift</button>
+        <button type="button" class="btn btn-secondary" id="open-popover">Legend</button>
+        <button type="button" class="btn btn-secondary" id="open-menu">Actions</button>
+        <button type="button" class="btn btn-ghost btn-icon" id="tip-btn" aria-label="Shift details"><span data-icon="info"></span></button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-secondary" id="toast-ok">Success toast</button>
+        <button type="button" class="btn btn-secondary" id="toast-warn">Warning toast</button>
+        <button type="button" class="btn btn-secondary" id="toast-bad">Error toast</button>
+      </div>
+      <p class="meta">Use the inspector for the current selection. Use a dialog when the task has to finish before the page is usable again.</p>
+    </section>
+  </main>
+  <script src="samples.js"></script>
+  <script>
+    document.getElementById("open-modal").addEventListener("click", () => {
+      const dialog = UI.openDialog({
+        size: "md",
+        title: "Edit note",
+        body: `<label class="field"><span class="label" for="note">Note</span><textarea class="control" id="note">Cover the south door.</textarea></label>`,
+        actions: [
+          { label: "Cancel", variant: "secondary" },
+          { label: "Save note", variant: "primary", onClick: () => { UI.toast("Note saved.", "success"); } },
+        ],
+      });
+      dialog.dialog.querySelector("#note").dataset.initial = "true";
+    });
+
+    document.getElementById("open-confirm").addEventListener("click", () => {
+      UI.openDialog({
+        alert: true,
+        size: "sm",
+        title: "Delete shift on Tue, Nov 10?",
+        description: "Adler, Mina will be notified. This cannot be undone.",
+        actions: [
+          { label: "Cancel", variant: "secondary", autofocus: true },
+          { label: "Delete shift", variant: "danger", onClick: () => UI.toast("Shift deleted.", "success") },
+        ],
+      });
+    });
+
+    const popBtn = document.getElementById("open-popover");
+    popBtn.addEventListener("click", () => {
+      document.querySelectorAll(".popover.floating").forEach((node) => node.remove());
+      const pop = document.createElement("div");
+      pop.className = "popover floating";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-label", "Status legend");
+      pop.innerHTML = `<div class="stack"><span class="chip chip-success">${UI.icon("check", "sm")} Confirmed</span><span class="chip chip-warning">${UI.icon("help", "sm")} Offered</span><span class="chip chip-danger">${UI.icon("x", "sm")} Declined</span><p class="meta">Each status has its own hue and icon.</p></div>`;
+      document.body.append(pop);
+      const rect = popBtn.getBoundingClientRect();
+      pop.style.top = `${rect.bottom + 6}px`;
+      pop.style.left = `${rect.left}px`;
+      function close() { pop.remove(); document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", away); }
+      function onKey(event) { if (event.key === "Escape") { close(); popBtn.focus(); } }
+      function away(event) { if (!pop.contains(event.target) && event.target !== popBtn) close(); }
+      document.addEventListener("keydown", onKey);
+      setTimeout(() => document.addEventListener("mousedown", away));
+    });
+
+    const menuBtn = document.getElementById("open-menu");
+    menuBtn.addEventListener("click", () => {
+      document.querySelectorAll(".menu.floating").forEach((node) => node.remove());
+      const menu = document.createElement("div");
+      menu.className = "menu floating";
+      menu.setAttribute("role", "menu");
+      ["Duplicate", "Copy link", "Archive"].forEach((label, index) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.setAttribute("role", "menuitem");
+        item.tabIndex = index === 0 ? 0 : -1;
+        item.textContent = label;
+        item.addEventListener("click", () => { menu.remove(); UI.toast(`${label}.`, "info"); menuBtn.focus(); });
+        menu.append(item);
+      });
+      document.body.append(menu);
+      const rect = menuBtn.getBoundingClientRect();
+      menu.style.top = `${rect.bottom + 6}px`;
+      menu.style.left = `${rect.left}px`;
+      const items = [...menu.querySelectorAll("button")];
+      items[0].focus();
+      menu.addEventListener("keydown", (event) => {
+        const current = items.indexOf(document.activeElement);
+        if (event.key === "ArrowDown") { event.preventDefault(); items[(current + 1) % items.length].focus(); }
+        if (event.key === "ArrowUp") { event.preventDefault(); items[(current - 1 + items.length) % items.length].focus(); }
+        if (event.key === "Home") { event.preventDefault(); items[0].focus(); }
+        if (event.key === "End") { event.preventDefault(); items[items.length - 1].focus(); }
+        if (event.key === "Escape") { menu.remove(); menuBtn.focus(); }
+      });
+      setTimeout(() => document.addEventListener("mousedown", function away(event) {
+        if (!menu.contains(event.target)) { menu.remove(); document.removeEventListener("mousedown", away); }
+      }));
+    });
+
+    const tipBtn = document.getElementById("tip-btn");
+    let tip;
+    function showTip() {
+      if (tip) tip.remove();
+      tip = document.createElement("div");
+      tip.className = "tip";
+      tip.setAttribute("role", "tooltip");
+      tip.textContent = "Shift details";
+      document.body.append(tip);
+      const rect = tipBtn.getBoundingClientRect();
+      tip.style.top = `${rect.bottom + 6}px`;
+      tip.style.left = `${rect.left}px`;
+    }
+    function hideTip() { if (tip) { tip.remove(); tip = null; } }
+    tipBtn.addEventListener("mouseenter", showTip);
+    tipBtn.addEventListener("focus", showTip);
+    tipBtn.addEventListener("mouseleave", hideTip);
+    tipBtn.addEventListener("blur", hideTip);
+    tipBtn.addEventListener("keydown", (event) => { if (event.key === "Escape") hideTip(); });
+
+    document.getElementById("toast-ok").addEventListener("click", () => UI.toast("Person saved.", "success"));
+    document.getElementById("toast-warn").addEventListener("click", () => UI.toast("One field is still empty.", "warning"));
+    document.getElementById("toast-bad").addEventListener("click", () => UI.toast("Couldn't save. Retry.", "danger"));
+  </script>
+</body>
+</html>

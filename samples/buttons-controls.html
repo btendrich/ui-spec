@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-spec="1.0.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Controls — UI Spec</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="samples.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var t = q.get("theme") || localStorage.getItem("ui-spec.sample.theme") || "dark";
+      var fallback = document.documentElement.getAttribute("data-default-density") || "compact";
+      var d = q.get("density") || localStorage.getItem("ui-spec.sample.density") || fallback;
+      if (t !== "light" && t !== "dark" && t !== "system") t = "dark";
+      if (d !== "compact" && d !== "comfortable") d = fallback;
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-density", d);
+    })();
+  </script>
+</head>
+<body>
+  <header class="specbar">
+    <a class="specbar-brand" href="index.html">UI Spec <span>1.0.0</span></a>
+    <nav class="specbar-nav" aria-label="Samples">
+      <a href="foundations.html">Foundations</a>
+      <a href="buttons-controls.html" aria-current="page">Controls</a>
+      <a href="forms.html">Forms</a>
+      <a href="tables.html">Tables</a>
+      <a href="overlays.html">Overlays</a>
+      <a href="app-shell.html">App shell</a>
+      <a href="mobile.html">Mobile</a>
+    </nav>
+    <div class="specbar-toggles">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="dark">Dark</button>
+        <button type="button" data-set-theme="light">Light</button>
+      </div>
+      <div class="seg" role="group" aria-label="Density">
+        <button type="button" data-set-density="compact">Compact</button>
+        <button type="button" data-set-density="comfortable">Comfortable</button>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <h1>Buttons and controls</h1>
+      <p class="lead">Primary, secondary, ghost, and danger. Sizes follow the density. Focus appears for the keyboard, not the pointer.</p>
+    </div>
+    <section class="card stack">
+      <h2>Variants</h2>
+      <div class="row">
+        <button type="button" class="btn btn-primary">Save changes</button>
+        <button type="button" class="btn btn-secondary">Cancel</button>
+        <button type="button" class="btn btn-ghost">More options</button>
+        <button type="button" class="btn btn-danger">Delete shift</button>
+        <button type="button" class="btn btn-primary" disabled>Disabled</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-primary btn-sm">Small</button>
+        <button type="button" class="btn btn-primary">Medium</button>
+        <button type="button" class="btn btn-primary btn-lg">Large</button>
+        <button type="button" class="btn btn-secondary btn-icon" aria-label="Add"><span data-icon="plus"></span></button>
+        <button type="button" class="btn btn-primary" id="load-btn">Save</button>
+      </div>
+    </section>
+    <section class="card stack">
+      <h2>Fields</h2>
+      <div class="row" style="align-items:flex-end">
+        <label class="field w-s">
+          <span class="label">Date</span>
+          <input class="control" type="date" value="2026-11-10">
+        </label>
+        <label class="field w-xs">
+          <span class="label">Time</span>
+          <input class="control" type="text" value="2:00pm" inputmode="text">
+        </label>
+        <label class="field w-m">
+          <span class="label">Role</span>
+          <span class="select-wrap">
+            <select class="control">
+              <option>Floor lead</option>
+              <option>Rigger</option>
+              <option>Audio</option>
+            </select>
+            <span data-icon="chevron"></span>
+          </span>
+        </label>
+      </div>
+      <label class="field w-m">
+        <span class="label">Search people</span>
+        <input class="control" id="combo" type="text" role="combobox" aria-expanded="false" aria-controls="combo-list" aria-autocomplete="list" placeholder="Type a family name">
+      </label>
+      <div class="menu" id="combo-list" role="listbox" hidden></div>
+    </section>
+    <section class="card stack">
+      <h2>Choice</h2>
+      <div class="row">
+        <label class="check"><input type="checkbox" checked> Notify the person</label>
+        <label class="check"><input type="radio" name="when" checked> This week</label>
+        <label class="check"><input type="radio" name="when"> Next week</label>
+        <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Available"></button>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="View">
+        <button type="button" role="radio" aria-checked="true">Day</button>
+        <button type="button" role="radio" aria-checked="false">Week</button>
+        <button type="button" role="radio" aria-checked="false">Month</button>
+      </div>
+    </section>
+    <section class="card stack">
+      <h2>Chips and badges</h2>
+      <div class="row">
+        <span class="chip chip-info"><span data-icon="circle" data-icon-class="sm"></span> Open</span>
+        <span class="chip chip-warning"><span data-icon="help" data-icon-class="sm"></span> Offered</span>
+        <span class="chip chip-success"><span data-icon="check" data-icon-class="sm"></span> Confirmed</span>
+        <span class="chip chip-danger"><span data-icon="x" data-icon-class="sm"></span> Declined</span>
+        <span class="chip chip-neutral"><span data-icon="ban" data-icon-class="sm"></span> Neutral</span>
+        <span class="badge" aria-label="3 unread">3</span>
+      </div>
+    </section>
+  </main>
+  <script src="samples.js"></script>
+  <script>
+    const people = ["Adler, Mina", "Cho, Ellis", "Nguyen, Priya", "Santos, Leo", "Ibarra, Noor"];
+    const input = document.getElementById("combo");
+    const list = document.getElementById("combo-list");
+    let active = 0;
+    function renderList(query) {
+      const matches = people.filter((name) => name.toLowerCase().includes(query.toLowerCase()));
+      list.replaceChildren();
+      matches.forEach((name, index) => {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.setAttribute("role", "option");
+        option.textContent = name;
+        option.setAttribute("aria-selected", String(index === active));
+        if (index === active) option.setAttribute("aria-current", "true");
+        option.addEventListener("click", () => commit(name));
+        list.append(option);
+      });
+      const open = matches.length > 0 && document.activeElement === input;
+      list.hidden = !open;
+      input.setAttribute("aria-expanded", String(open));
+      place();
+    }
+    function place() {
+      const rect = input.getBoundingClientRect();
+      list.style.left = `${rect.left}px`;
+      list.style.top = `${rect.bottom + 4}px`;
+      list.style.width = `${rect.width}px`;
+    }
+    function commit(name) {
+      input.value = name;
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+    }
+    input.addEventListener("input", () => { active = 0; renderList(input.value); });
+    input.addEventListener("focus", () => renderList(input.value));
+    input.addEventListener("keydown", (event) => {
+      const options = [...list.querySelectorAll("[role=option]")];
+      if (event.key === "ArrowDown") { event.preventDefault(); active = Math.min(options.length - 1, active + 1); renderList(input.value); }
+      if (event.key === "ArrowUp") { event.preventDefault(); active = Math.max(0, active - 1); renderList(input.value); }
+      if (event.key === "Enter" && !list.hidden && options[active]) { event.preventDefault(); commit(options[active].textContent); }
+      if (event.key === "Escape") { list.hidden = true; input.setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("#combo, #combo-list")) { list.hidden = true; input.setAttribute("aria-expanded", "false"); }
+    });
+    document.querySelectorAll(".seg[role=radiogroup] button").forEach((button) => {
+      button.addEventListener("click", () => {
+        button.parentElement.querySelectorAll("button").forEach((peer) => peer.setAttribute("aria-checked", "false"));
+        button.setAttribute("aria-checked", "true");
+      });
+    });
+    document.querySelector(".switch").addEventListener("click", (event) => {
+      const on = event.currentTarget.getAttribute("aria-checked") !== "true";
+      event.currentTarget.setAttribute("aria-checked", String(on));
+    });
+    document.getElementById("load-btn").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      button.classList.add("loading");
+      button.setAttribute("aria-busy", "true");
+      button.innerHTML = `<span class="spinner"></span> Saving…`;
+      window.setTimeout(() => {
+        button.classList.remove("loading");
+        button.removeAttribute("aria-busy");
+        button.textContent = "Save";
+        UI.toast("Changes saved.", "success");
+      }, 900);
+    });
+  </script>
+</body>
+</html>

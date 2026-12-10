@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-spec="1.0.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Tables — UI Spec</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="samples.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var t = q.get("theme") || localStorage.getItem("ui-spec.sample.theme") || "dark";
+      var fallback = document.documentElement.getAttribute("data-default-density") || "compact";
+      var d = q.get("density") || localStorage.getItem("ui-spec.sample.density") || fallback;
+      if (t !== "light" && t !== "dark" && t !== "system") t = "dark";
+      if (d !== "compact" && d !== "comfortable") d = fallback;
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-density", d);
+    })();
+  </script>
+</head>
+<body>
+  <header class="specbar">
+    <a class="specbar-brand" href="index.html">UI Spec <span>1.0.0</span></a>
+    <nav class="specbar-nav" aria-label="Samples">
+      <a href="foundations.html">Foundations</a>
+      <a href="buttons-controls.html">Controls</a>
+      <a href="forms.html">Forms</a>
+      <a href="tables.html" aria-current="page">Tables</a>
+      <a href="overlays.html">Overlays</a>
+      <a href="app-shell.html">App shell</a>
+      <a href="mobile.html">Mobile</a>
+    </nav>
+    <div class="specbar-toggles">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="dark">Dark</button>
+        <button type="button" data-set-theme="light">Light</button>
+      </div>
+      <div class="seg" role="group" aria-label="Density">
+        <button type="button" data-set-density="compact">Compact</button>
+        <button type="button" data-set-density="comfortable">Comfortable</button>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <h1>People</h1>
+      <p class="lead">Sort a column, drag a header edge, and shift-click to select a range. Page size here is 8 so the pager is visible. The spec default is 25, 50, or 100.</p>
+    </div>
+    <div class="row">
+      <div class="seg" role="radiogroup" aria-label="Table state">
+        <button type="button" role="radio" aria-checked="true" data-mode="ready">Ready</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="loading">Loading</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="empty">Empty</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="error">Error</button>
+      </div>
+      <span class="meta" id="count"></span>
+    </div>
+    <div class="table-wrap" id="wrap">
+      <table class="data" id="table">
+        <thead>
+          <tr>
+            <th style="width:44px"><input type="checkbox" id="select-page" aria-label="Select all on this page"></th>
+            <th data-key="name" style="width:220px"><button type="button" class="sort-btn">Name</button><button type="button" class="col-sep" aria-label="Resize name"></button></th>
+            <th data-key="role" style="width:160px"><button type="button" class="sort-btn">Role</button><button type="button" class="col-sep" aria-label="Resize role"></button></th>
+            <th data-key="status" style="width:150px"><button type="button" class="sort-btn">Status</button></th>
+            <th data-key="hours" class="num" style="width:100px"><button type="button" class="sort-btn">Hours</button></th>
+            <th data-key="updated" style="width:140px"><button type="button" class="sort-btn">Updated</button></th>
+            <th style="width:88px"><span class="vh">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="body"></tbody>
+      </table>
+      <div class="pager" id="pager">
+        <span id="page-label"></span>
+        <div class="row">
+          <button type="button" class="btn btn-ghost btn-sm" id="first">First</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="prev">Previous</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="next">Next</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="last">Last</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="samples.js"></script>
+  <script>
+    const STATUSES = {
+      open: ["info", "circle", "Open"],
+      offered: ["warning", "help", "Offered"],
+      confirmed: ["success", "check", "Confirmed"],
+      declined: ["danger", "x", "Declined"],
+    };
+    const ROWS = [
+      ["Adler", "Mina", "Floor lead", "confirmed", 32.5, "Nov 10, 2026"],
+      ["Cho", "Ellis", "Rigger", "offered", 18, "Nov 9, 2026"],
+      ["Nguyen", "Priya", "Audio", "open", 0, "Nov 8, 2026"],
+      ["Santos", "Leo", "Floor lead", "declined", 12, "Nov 7, 2026"],
+      ["Ibarra", "Noor", "Audio", "confirmed", 40, "Nov 6, 2026"],
+      ["Berg", "Soren", "Rigger", "offered", 16.5, "Nov 5, 2026"],
+      ["Okoye", "Ada", "Floor lead", "confirmed", 28, "Nov 4, 2026"],
+      ["Keller", "Jonah", "Audio", "open", 6, "Nov 3, 2026"],
+      ["Duval", "Camille", "Rigger", "confirmed", 22, "Nov 2, 2026"],
+      ["Singh", "Asha", "Floor lead", "offered", 14, "Nov 1, 2026"],
+      ["Moreau", "Luc", "Audio", "declined", 8, "Oct 30, 2026"],
+      ["Park", "Hana", "Rigger", "confirmed", 36, "Oct 28, 2026"],
+      ["Rossi", "Giulia", "Floor lead", "open", 4, "Oct 26, 2026"],
+      ["Abebe", "Yonas", "Audio", "confirmed", 19.5, "Oct 24, 2026"],
+      ["Lind", "Freja", "Rigger", "offered", 11, "Oct 22, 2026"],
+      ["Costa", "Mateo", "Floor lead", "confirmed", 27, "Oct 20, 2026"],
+    ].map((row, index) => ({
+      id: index + 1,
+      name: `${row[0]}, ${row[1]}`,
+      role: row[2],
+      status: row[3],
+      hours: row[4],
+      updated: row[5],
+    }));
+
+    const pageSize = 8;
+    let mode = "ready";
+    let sort = { key: "name", dir: "asc" };
+    let page = 0;
+    let anchor = 0;
+    const selected = new Set();
+    const widths = { name: 220, role: 160 };
+
+    const body = document.getElementById("body");
+    const table = document.getElementById("table");
+
+    function sorted() {
+      const copy = [...ROWS];
+      copy.sort((a, b) => {
+        const av = a[sort.key];
+        const bv = b[sort.key];
+        const cmp = typeof av === "number" ? av - bv : String(av).localeCompare(String(bv));
+        return sort.dir === "asc" ? cmp : -cmp;
+      });
+      return copy;
+    }
+    function pageRows() {
+      const all = sorted();
+      return all.slice(page * pageSize, page * pageSize + pageSize);
+    }
+
+    function chip(status) {
+      const [tone, glyph, label] = STATUSES[status];
+      return `<span class="chip chip-${tone}">${UI.icon(glyph, "sm")}${label}</span>`;
+    }
+
+    function render() {
+      document.querySelectorAll("[data-mode]").forEach((button) => {
+        button.setAttribute("aria-checked", String(button.dataset.mode === mode));
+      });
+      const head = table.tHead.rows[0];
+      [...head.cells].forEach((cell) => {
+        const key = cell.dataset.key;
+        if (widths[key]) cell.style.width = `${widths[key]}px`;
+        const button = cell.querySelector(".sort-btn");
+        if (!button || !key) return;
+        const active = sort.key === key;
+        cell.setAttribute("aria-sort", active ? (sort.dir === "asc" ? "ascending" : "descending") : "none");
+        button.innerHTML = `${key[0].toUpperCase()}${key.slice(1)} ${active ? (sort.dir === "asc" ? "↑" : "↓") : ""}`;
+      });
+      body.replaceChildren();
+      const pager = document.getElementById("pager");
+      if (mode === "loading") {
+        pager.hidden = true;
+        for (let i = 0; i < 6; i += 1) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td><span class="skel"></span></td><td></td>`;
+          body.append(tr);
+        }
+        table.setAttribute("aria-busy", "true");
+        document.getElementById("count").textContent = "Loading people…";
+        return;
+      }
+      table.removeAttribute("aria-busy");
+      if (mode === "empty") {
+        pager.hidden = true;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="7"><div class="empty"><strong>No people yet.</strong><span class="muted">Add a person to start a list.</span><a class="btn btn-primary" href="forms.html">Add person</a></div></td>`;
+        body.append(tr);
+        document.getElementById("count").textContent = "";
+        return;
+      }
+      if (mode === "error") {
+        pager.hidden = true;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="7"><div class="error-block"><strong>The list didn't load.</strong><span>Retry.</span><button type="button" class="btn btn-secondary" id="retry">Retry</button></div></td>`;
+        body.append(tr);
+        document.getElementById("retry").addEventListener("click", () => { mode = "ready"; render(); });
+        document.getElementById("count").textContent = "";
+        return;
+      }
+      pager.hidden = false;
+      const rows = pageRows();
+      const all = sorted();
+      rows.forEach((row, index) => {
+        const tr = document.createElement("tr");
+        tr.tabIndex = -1;
+        tr.dataset.index = String(page * pageSize + index);
+        tr.setAttribute("aria-selected", String(selected.has(row.id)));
+        tr.innerHTML = `
+          <td><input type="checkbox" aria-label="Select ${row.name}" ${selected.has(row.id) ? "checked" : ""}></td>
+          <td title="${row.name}">${row.name}</td>
+          <td>${row.role}</td>
+          <td>${chip(row.status)}</td>
+          <td class="num">${row.hours.toFixed(2)}</td>
+          <td class="num">${row.updated}</td>
+          <td><span class="row-actions"><button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="More actions for ${row.name}">${UI.icon("more")}</button></span></td>`;
+        const box = tr.querySelector('input[type="checkbox"]');
+        box.addEventListener("click", (event) => {
+          event.stopPropagation();
+          toggle(row.id, page * pageSize + index, event);
+        });
+        tr.querySelector(".row-actions button").addEventListener("click", (event) => {
+          event.stopPropagation();
+          openMenu(event.currentTarget, row);
+        });
+        tr.addEventListener("click", (event) => toggle(row.id, page * pageSize + index, event));
+        body.append(tr);
+      });
+      const pages = Math.ceil(all.length / pageSize);
+      document.getElementById("page-label").textContent = `Page ${page + 1} of ${pages}`;
+      document.getElementById("count").textContent = selected.size ? `${selected.size} selected` : `${all.length} people`;
+      const boxes = [...body.querySelectorAll('input[type="checkbox"]')];
+      const pageBox = document.getElementById("select-page");
+      pageBox.checked = boxes.length > 0 && boxes.every((box) => box.checked);
+      pageBox.indeterminate = boxes.some((box) => box.checked) && !pageBox.checked;
+    }
+
+    function toggle(id, index, event) {
+      if (event.shiftKey) {
+        const [start, end] = [anchor, index].sort((a, b) => a - b);
+        const all = sorted();
+        selected.clear();
+        for (let i = start; i <= end; i += 1) selected.add(all[i].id);
+      } else if (event.metaKey || event.ctrlKey || event.target.matches('input[type="checkbox"]')) {
+        if (selected.has(id)) selected.delete(id);
+        else selected.add(id);
+        anchor = index;
+      } else {
+        selected.clear();
+        selected.add(id);
+        anchor = index;
+      }
+      render();
+    }
+
+    function openMenu(button, row) {
+      document.querySelectorAll(".menu.floating").forEach((node) => node.remove());
+      const menu = document.createElement("div");
+      menu.className = "menu floating";
+      menu.setAttribute("role", "menu");
+      ["Message", "Edit hours", "Remove"].forEach((label, index) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.setAttribute("role", "menuitem");
+        item.textContent = label === "Remove" ? `Remove ${row.name}` : label;
+        if (label === "Remove") item.className = "danger";
+        item.tabIndex = index === 0 ? 0 : -1;
+        item.addEventListener("click", () => {
+          menu.remove();
+          if (label === "Remove") {
+            UI.openDialog({
+              alert: true,
+              size: "sm",
+              title: `Remove ${row.name}?`,
+              description: "They will lose upcoming offers.",
+              actions: [
+                { label: "Cancel", variant: "secondary", autofocus: true },
+                { label: `Remove ${row.name.split(",")[0]}`, variant: "danger", onClick: () => UI.toast(`${row.name} removed.`, "success") },
+              ],
+            });
+          } else UI.toast(`${label} · ${row.name}`, "info");
+        });
+        menu.append(item);
+      });
+      document.body.append(menu);
+      const rect = button.getBoundingClientRect();
+      menu.style.top = `${rect.bottom + 4}px`;
+      menu.style.left = `${Math.max(8, rect.right - menu.offsetWidth)}px`;
+      menu.querySelector("button").focus();
+      function onKey(event) {
+        const items = [...menu.querySelectorAll("button")];
+        const current = items.indexOf(document.activeElement);
+        if (event.key === "ArrowDown") { event.preventDefault(); items[(current + 1) % items.length].focus(); }
+        if (event.key === "ArrowUp") { event.preventDefault(); items[(current - 1 + items.length) % items.length].focus(); }
+        if (event.key === "Escape") { menu.remove(); button.focus(); }
+      }
+      menu.addEventListener("keydown", onKey);
+      setTimeout(() => {
+        document.addEventListener("mousedown", function away(event) {
+          if (!menu.contains(event.target)) { menu.remove(); document.removeEventListener("mousedown", away); }
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-mode]").forEach((button) => {
+      button.addEventListener("click", () => { mode = button.dataset.mode; page = 0; render(); });
+    });
+    table.querySelectorAll(".sort-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.parentElement.dataset.key;
+        sort = { key, dir: sort.key === key && sort.dir === "asc" ? "desc" : "asc" };
+        render();
+      });
+    });
+    document.getElementById("select-page").addEventListener("change", (event) => {
+      pageRows().forEach((row) => {
+        if (event.target.checked) selected.add(row.id);
+        else selected.delete(row.id);
+      });
+      render();
+    });
+    document.getElementById("first").addEventListener("click", () => { page = 0; render(); });
+    document.getElementById("prev").addEventListener("click", () => { page = Math.max(0, page - 1); render(); });
+    document.getElementById("next").addEventListener("click", () => { page = Math.min(Math.ceil(ROWS.length / pageSize) - 1, page + 1); render(); });
+    document.getElementById("last").addEventListener("click", () => { page = Math.ceil(ROWS.length / pageSize) - 1; render(); });
+
+    table.querySelectorAll(".col-sep").forEach((handle) => {
+      const cell = handle.parentElement;
+      const key = cell.dataset.key;
+      UI.bindResize(handle, {
+        axis: "x",
+        min: 80,
+        max: 480,
+        def: key === "name" ? 220 : 160,
+        get: () => widths[key],
+        set: (value) => { widths[key] = value; cell.style.width = `${value}px`; },
+        key: `ui-spec.sample.col.${key}`,
+      });
+    });
+    render();
+  </script>
+</body>
+</html>

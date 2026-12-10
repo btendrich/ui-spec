@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-spec="1.0.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>App shell — UI Spec</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="samples.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var t = q.get("theme") || localStorage.getItem("ui-spec.sample.theme") || "dark";
+      var fallback = document.documentElement.getAttribute("data-default-density") || "compact";
+      var d = q.get("density") || localStorage.getItem("ui-spec.sample.density") || fallback;
+      if (t !== "light" && t !== "dark" && t !== "system") t = "dark";
+      if (d !== "compact" && d !== "comfortable") d = fallback;
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-density", d);
+    })();
+  </script>
+</head>
+<body class="fit">
+  <header class="specbar">
+    <a class="specbar-brand" href="index.html">UI Spec <span>1.0.0</span></a>
+    <nav class="specbar-nav" aria-label="Samples">
+      <a href="foundations.html">Foundations</a>
+      <a href="buttons-controls.html">Controls</a>
+      <a href="forms.html">Forms</a>
+      <a href="tables.html">Tables</a>
+      <a href="overlays.html">Overlays</a>
+      <a href="app-shell.html" aria-current="page">App shell</a>
+      <a href="mobile.html">Mobile</a>
+    </nav>
+    <div class="specbar-toggles">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="dark">Dark</button>
+        <button type="button" data-set-theme="light">Light</button>
+      </div>
+      <div class="seg" role="group" aria-label="Density">
+        <button type="button" data-set-density="compact">Compact</button>
+        <button type="button" data-set-density="comfortable">Comfortable</button>
+      </div>
+    </div>
+  </header>
+  <div class="shell" id="shell" data-accent="teal">
+    <header class="topbar">
+      <a class="brand-mark" href="index.html">Fieldbook</a>
+      <div class="modules" role="group" aria-label="Section">
+        <button type="button" class="btn btn-ghost btn-sm" data-mod="teal" aria-pressed="true">Plan</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-mod="forest" aria-pressed="false">People</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-mod="copper" aria-pressed="false">Files</button>
+      </div>
+      <label class="search field" style="margin:0">
+        <span class="vh">Search</span>
+        <input class="control" placeholder="Search shifts" aria-label="Search shifts">
+      </label>
+      <button type="button" class="btn btn-ghost btn-icon" id="help" aria-label="Keyboard shortcuts"><span data-icon="help"></span></button>
+    </header>
+    <div class="shell-body">
+      <nav class="side" id="side" aria-label="Primary">
+        <div class="side-label">Plan</div>
+        <button type="button" class="side-link" aria-current="page"><span data-icon="calendar"></span><span>Schedule</span></button>
+        <button type="button" class="side-link"><span data-icon="list"></span><span>Activity</span></button>
+        <button type="button" class="side-link"><span data-icon="user"></span><span>People</span></button>
+        <button type="button" class="side-link"><span data-icon="file"></span><span>Files</span></button>
+        <div style="margin-top:auto; padding: var(--ui-space-2)">
+          <button type="button" class="btn btn-ghost btn-icon" id="collapse-side" aria-label="Collapse sidebar"><span data-icon="panelLeft"></span></button>
+        </div>
+      </nav>
+      <button type="button" class="sep" id="side-sep" aria-orientation="vertical" aria-label="Resize sidebar" aria-valuemin="200" aria-valuemax="320" aria-valuenow="240"></button>
+      <main class="main" id="main">
+        <div class="list-row" style="height:auto; min-height: var(--ui-size-row); cursor:default; color: var(--ui-color-text-tertiary); font-size: var(--ui-font-size-xs)">
+          <span></span><span>Person</span><span>When</span><span>Status</span>
+        </div>
+        <div id="rows"></div>
+      </main>
+      <button type="button" class="sep" id="insp-sep" aria-orientation="vertical" aria-label="Resize inspector" aria-valuemin="280" aria-valuemax="560" aria-valuenow="360"></button>
+      <aside class="inspector" id="inspector" aria-label="Inspector"></aside>
+    </div>
+    <footer class="foot">
+      <span class="conn" id="conn"><span class="dot"></span> Connected</span>
+      <span id="hints">↑↓ move · Enter edit · ? shortcuts</span>
+      <span style="margin-left:auto" id="sel-count">1 selected</span>
+    </footer>
+  </div>
+  <script src="samples.js"></script>
+  <script>
+    const SHIFTS = [
+      { id: 1, type: "Shift", title: "Floor lead", person: "Adler, Mina", status: "confirmed", when: "2:00pm–6:00pm", note: "Cover the south door." },
+      { id: 2, type: "Shift", title: "Rigger", person: "Cho, Ellis", status: "offered", when: "9:00am–1:00pm", note: "Call time is firm." },
+      { id: 3, type: "Shift", title: "Audio", person: "Nguyen, Priya", status: "open", when: "4:00pm–10:00pm", note: "" },
+      { id: 4, type: "Shift", title: "Floor lead", person: "Santos, Leo", status: "declined", when: "12:00pm–4:00pm", note: "Asked for a later start." },
+      { id: 5, type: "Shift", title: "Audio", person: "Ibarra, Noor", status: "confirmed", when: "6:00pm–11:00pm", note: "Brings the spare mixer." },
+      { id: 6, type: "Shift", title: "Rigger", person: "Berg, Soren", status: "offered", when: "8:00am–12:00pm", note: "" },
+    ];
+    const STATUS = {
+      open: ["info", "circle", "Open"],
+      offered: ["warning", "help", "Offered"],
+      confirmed: ["success", "check", "Confirmed"],
+      declined: ["danger", "x", "Declined"],
+    };
+    const shell = document.getElementById("shell");
+    const side = document.getElementById("side");
+    const inspector = document.getElementById("inspector");
+    let sideW = 240;
+    let inspW = 360;
+    let sideCollapsed = localStorage.getItem("ui-spec.sample.sidebarCollapsed") === "1";
+    let inspCollapsed = localStorage.getItem("ui-spec.sample.inspectorCollapsed") === "1";
+    let focusIndex = 0;
+    const selected = new Set([1]);
+    const anchor = { value: 0 };
+    const drafts = new Map();
+
+    function maxInspector() {
+      return Math.min(560, window.innerWidth - sideW - 320 - 48);
+    }
+    function applyColumns() {
+      shell.style.setProperty("--side-w", sideCollapsed ? "var(--ui-size-sidebar-collapsed)" : `${sideW}px`);
+      shell.style.setProperty("--insp-w", inspCollapsed ? "var(--ui-size-inspector-collapsed)" : `${inspW}px`);
+      side.classList.toggle("collapsed", sideCollapsed);
+      document.getElementById("side-sep").hidden = sideCollapsed;
+      document.getElementById("insp-sep").hidden = inspCollapsed;
+    }
+
+    function chip(status) {
+      const [tone, glyph, label] = STATUS[status];
+      return `<span class="chip chip-${tone}">${UI.icon(glyph, "sm")}${label}</span>`;
+    }
+
+    function renderRows() {
+      const root = document.getElementById("rows");
+      root.replaceChildren();
+      SHIFTS.forEach((shift, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "list-row";
+        button.dataset.index = String(index);
+        button.setAttribute("aria-selected", String(selected.has(shift.id)));
+        button.innerHTML = `<span class="meta tabular">${String(index + 1).padStart(2, "0")}</span><span>${shift.person}</span><span class="tabular">${shift.when}</span><span>${chip(shift.status)}</span>`;
+        button.addEventListener("click", (event) => selectIndex(index, event));
+        root.append(button);
+      });
+      document.getElementById("sel-count").textContent = selected.size ? `${selected.size} selected` : "Nothing selected";
+    }
+
+    function currentShifts() {
+      return SHIFTS.filter((shift) => selected.has(shift.id));
+    }
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+    function renderInspector() {
+      const shifts = currentShifts();
+      if (inspCollapsed) {
+        inspector.innerHTML = `<div class="rail"><button type="button" class="btn btn-ghost btn-icon" id="expand-insp" aria-label="Expand inspector">${UI.icon("panelRight")}</button><span>Inspector</span></div>`;
+        document.getElementById("expand-insp").addEventListener("click", () => { inspCollapsed = false; localStorage.setItem("ui-spec.sample.inspectorCollapsed", "0"); applyColumns(); renderInspector(); });
+        return;
+      }
+      if (!shifts.length) {
+        inspector.innerHTML = `<div class="insp-empty">${UI.icon("panelRight", "lg")}<strong>Nothing selected</strong><span>Select a shift to see its details. The column stays put.</span><button type="button" class="btn btn-ghost btn-sm" id="collapse-insp">Collapse</button></div>`;
+        document.getElementById("collapse-insp").addEventListener("click", collapseInspector);
+        return;
+      }
+      const mixed = shifts.length > 1;
+      const first = shifts[0];
+      const title = mixed ? `${shifts.length} shifts selected` : esc(first.person);
+      const type = mixed ? "Selection" : first.type;
+      const noteValue = esc(mixed ? (shifts.every((shift) => shift.note === first.note) ? first.note : "") : (drafts.get(first.id) ?? first.note));
+      const notePlaceholder = mixed && !shifts.every((shift) => shift.note === first.note) ? "Mixed" : "Add a note";
+      const when = esc(mixed ? (shifts.every((shift) => shift.when === first.when) ? first.when : "Mixed") : first.when);
+      inspector.innerHTML = `
+        <div class="insp-h">
+          <div class="titles">
+            <div class="meta">${type}</div>
+            <h2>${title}</h2>
+          </div>
+          <span class="save-state" id="save-state" role="status"></span>
+          <button type="button" class="btn btn-ghost btn-icon" id="collapse-insp" aria-label="Collapse inspector">${UI.icon("panelRight")}</button>
+          <button type="button" class="btn btn-ghost btn-icon" id="close-insp" aria-label="Close inspector">${UI.icon("x")}</button>
+        </div>
+        <div class="insp-b">
+          <div class="field inline">
+            <span class="label">When</span>
+            <div class="tabular">${when}</div>
+          </div>
+          <div class="field inline">
+            <label class="label" for="status">Status</label>
+            <span class="select-wrap">
+              <select class="control" id="status" ${mixed ? "" : ""}>
+                ${Object.entries(STATUS).map(([key, value]) => `<option value="${key}" ${!mixed && first.status === key ? "selected" : ""}>${value[2]}</option>`).join("")}
+                ${mixed ? `<option value="" selected>Mixed</option>` : ""}
+              </select>
+              ${UI.icon("chevron")}
+            </span>
+          </div>
+          <div class="field">
+            <label class="label" for="note">Note</label>
+            <textarea class="control" id="note" placeholder="${notePlaceholder}">${noteValue}</textarea>
+            <p class="help">Saves when you leave the field.</p>
+          </div>
+        </div>`;
+      document.getElementById("collapse-insp").addEventListener("click", collapseInspector);
+      document.getElementById("close-insp").addEventListener("click", () => {
+        selected.clear();
+        renderRows();
+        renderInspector();
+      });
+      const note = document.getElementById("note");
+      const original = note.value;
+      note.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") { note.value = original; note.blur(); }
+        if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) note.blur();
+      });
+      note.addEventListener("blur", () => saveNote(note.value));
+      document.getElementById("status").addEventListener("change", (event) => {
+        if (!event.target.value) return;
+        shifts.forEach((shift) => { shift.status = event.target.value; });
+        renderRows();
+        setSave("saved");
+      });
+    }
+
+    function setSave(state) {
+      const node = document.getElementById("save-state");
+      if (!node) return;
+      node.dataset.state = state;
+      node.setAttribute("role", state === "error" ? "alert" : "status");
+      node.textContent = state === "saving" ? "Saving…" : state === "saved" ? "Saved" : state === "error" ? "Couldn't save." : "";
+      if (state === "saved") window.setTimeout(() => { if (node.dataset.state === "saved") node.textContent = ""; }, 2000);
+    }
+    let failNext = false;
+    function saveNote(value) {
+      setSave("saving");
+      window.setTimeout(() => {
+        if (failNext) { failNext = false; setSave("error"); return; }
+        currentShifts().forEach((shift) => { shift.note = value; drafts.set(shift.id, value); });
+        setSave("saved");
+      }, 400);
+    }
+    function collapseInspector() {
+      inspCollapsed = true;
+      localStorage.setItem("ui-spec.sample.inspectorCollapsed", "1");
+      applyColumns();
+      renderInspector();
+    }
+    function selectIndex(index, event) {
+      const save = document.getElementById("save-state");
+      if (save && save.dataset.state === "error") {
+        UI.toast("Fix the note before changing selection.", "danger");
+        return;
+      }
+      const shift = SHIFTS[index];
+      if (event && event.shiftKey) {
+        const [start, end] = [anchor.value, index].sort((a, b) => a - b);
+        selected.clear();
+        for (let i = start; i <= end; i += 1) selected.add(SHIFTS[i].id);
+      } else if (event && (event.metaKey || event.ctrlKey)) {
+        if (selected.has(shift.id)) selected.delete(shift.id);
+        else selected.add(shift.id);
+        anchor.value = index;
+      } else {
+        selected.clear();
+        selected.add(shift.id);
+        anchor.value = index;
+      }
+      focusIndex = index;
+      renderRows();
+      renderInspector();
+      const row = document.querySelector(`.list-row[data-index="${index}"]`);
+      if (row) row.focus();
+    }
+
+    document.querySelectorAll("[data-mod]").forEach((button) => {
+      button.addEventListener("click", () => {
+        shell.dataset.accent = button.dataset.mod;
+        document.querySelectorAll("[data-mod]").forEach((peer) => peer.setAttribute("aria-pressed", String(peer === button)));
+      });
+    });
+    document.getElementById("collapse-side").addEventListener("click", () => {
+      sideCollapsed = !sideCollapsed;
+      localStorage.setItem("ui-spec.sample.sidebarCollapsed", sideCollapsed ? "1" : "0");
+      applyColumns();
+      document.getElementById("collapse-side").setAttribute("aria-label", sideCollapsed ? "Expand sidebar" : "Collapse sidebar");
+    });
+    document.getElementById("help").addEventListener("click", openHelp);
+    document.addEventListener("keydown", (event) => {
+      const typing = event.target.closest("input, textarea, select");
+      if (event.key === "?" && !typing) { event.preventDefault(); openHelp(); }
+      if (typing || event.target.closest(".scrim")) return;
+      if (event.key === "ArrowDown") { event.preventDefault(); selectIndex(Math.min(SHIFTS.length - 1, focusIndex + 1), event); }
+      if (event.key === "ArrowUp") { event.preventDefault(); selectIndex(Math.max(0, focusIndex - 1), event); }
+      if (event.key === "Escape") { selected.clear(); renderRows(); renderInspector(); }
+    });
+    function openHelp() {
+      UI.openDialog({
+        size: "md",
+        title: "Shortcuts",
+        initial: "dialog",
+        body: `<div class="stack"><p><strong>Navigate.</strong> Arrow keys move. Shift extends the selection.</p><p><strong>Edit.</strong> The note saves on blur. Escape reverts it.</p><p><strong>View.</strong> Drag a separator, or focus it and use the arrow keys. Double-click resets. ? opens this sheet.</p></div>`,
+        actions: [{ label: "Close", variant: "primary", autofocus: true }],
+      });
+    }
+
+    UI.bindResize(document.getElementById("side-sep"), {
+      axis: "x", min: 200, max: 320, def: 240, key: "ui-spec.sample.sidebar",
+      get: () => sideW,
+      set: (value) => { sideW = value; applyColumns(); },
+    });
+    UI.bindResize(document.getElementById("insp-sep"), {
+      axis: "x", min: 280, max: maxInspector, def: 360, key: "ui-spec.sample.inspector", invert: true,
+      get: () => inspW,
+      set: (value) => { inspW = value; applyColumns(); },
+    });
+    window.addEventListener("resize", applyColumns);
+    applyColumns();
+    renderRows();
+    renderInspector();
+  </script>
+</body>
+</html>

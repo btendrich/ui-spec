@@ -1,0 +1,22 @@
+{
+  "name": "ui-spec",
+  "version": "1.0.0",
+  "description": "Portable, product-neutral UI specification and design tokens. Plain CSS and JSON. No build step required to use the tokens.",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens/tokens.css",
+    "./tokens.json": "./tokens/tokens.json"
+  },
+  "files": [
+    "tokens/tokens.css",
+    "tokens/tokens.json",
+    "docs",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
+    "contrast": "node scripts/contrast.mjs"
+  }
+}

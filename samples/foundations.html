@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-spec="1.0.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Foundations — UI Spec</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="samples.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var t = q.get("theme") || localStorage.getItem("ui-spec.sample.theme") || "dark";
+      var fallback = document.documentElement.getAttribute("data-default-density") || "compact";
+      var d = q.get("density") || localStorage.getItem("ui-spec.sample.density") || fallback;
+      if (t !== "light" && t !== "dark" && t !== "system") t = "dark";
+      if (d !== "compact" && d !== "comfortable") d = fallback;
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-density", d);
+    })();
+  </script>
+</head>
+<body>
+  <header class="specbar">
+    <a class="specbar-brand" href="index.html">UI Spec <span>1.0.0</span></a>
+    <nav class="specbar-nav" aria-label="Samples">
+      <a href="foundations.html" aria-current="page">Foundations</a>
+      <a href="buttons-controls.html">Controls</a>
+      <a href="forms.html">Forms</a>
+      <a href="tables.html">Tables</a>
+      <a href="overlays.html">Overlays</a>
+      <a href="app-shell.html">App shell</a>
+      <a href="mobile.html">Mobile</a>
+    </nav>
+    <div class="specbar-toggles">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="dark">Dark</button>
+        <button type="button" data-set-theme="light">Light</button>
+      </div>
+      <div class="seg" role="group" aria-label="Density">
+        <button type="button" data-set-density="compact">Compact</button>
+        <button type="button" data-set-density="comfortable">Comfortable</button>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <h1>Foundations</h1>
+      <p class="lead">Semantic colors follow the theme. The type scale and control sizes follow the density.</p>
+    </div>
+    <section>
+      <h2 class="section-title">Surfaces and text</h2>
+      <div class="swatches" id="surface-swatches"></div>
+    </section>
+    <section>
+      <h2 class="section-title">Status</h2>
+      <div class="swatches" id="status-swatches"></div>
+    </section>
+    <section>
+      <h2 class="section-title">Neutral ramp</h2>
+      <div class="swatches" id="ramp"></div>
+    </section>
+    <section>
+      <h2 class="section-title">Categorical</h2>
+      <div class="swatches" id="viz"></div>
+    </section>
+    <section class="card">
+      <h2>Type scale</h2>
+      <div id="type"></div>
+    </section>
+    <section class="card">
+      <h2>Spacing</h2>
+      <div id="space" class="stack"></div>
+    </section>
+    <section class="card">
+      <h2>Radius</h2>
+      <div class="radius-row" id="radius"></div>
+    </section>
+    <section>
+      <h2 class="section-title">Elevation</h2>
+      <div class="elev-row" id="elev"></div>
+    </section>
+    <section class="card">
+      <h2>Z-index</h2>
+      <div class="z-ladder" id="z"></div>
+    </section>
+  </main>
+  <script src="samples.js"></script>
+  <script>
+    function resolved(name) {
+      const probe = document.createElement("div");
+      probe.style.color = `var(${name})`;
+      document.body.appendChild(probe);
+      const value = getComputedStyle(probe).color;
+      probe.remove();
+      const m = value.match(/rgba?\(([^)]+)\)/);
+      if (!m) return value;
+      const parts = m[1].split(",").map((part) => part.trim());
+      const hex = parts.slice(0, 3).map((n) => Number(n).toString(16).padStart(2, "0")).join("");
+      const alpha = parts[3];
+      return alpha && Number(alpha) < 1 ? `#${hex}${Math.round(Number(alpha) * 255).toString(16).padStart(2, "0")}` : `#${hex}`;
+    }
+
+    function paintSwatches(id, tokens) {
+      const root = document.getElementById(id);
+      root.replaceChildren();
+      tokens.forEach((token) => {
+        const fig = document.createElement("figure");
+        fig.className = "swatch";
+        const chip = document.createElement("div");
+        chip.className = "swatch-chip";
+        chip.style.background = `var(${token})`;
+        const cap = document.createElement("figcaption");
+        cap.innerHTML = `<strong></strong><code></code>`;
+        cap.querySelector("strong").textContent = token.replace("--ui-color-", "");
+        cap.querySelector("code").textContent = resolved(token);
+        fig.append(chip, cap);
+        root.append(fig);
+      });
+    }
+
+    const surfaces = ["--ui-color-surface-0","--ui-color-surface-1","--ui-color-surface-2","--ui-color-surface-3","--ui-color-surface-inset","--ui-color-surface-tooltip","--ui-color-text-primary","--ui-color-text-secondary","--ui-color-text-tertiary","--ui-color-focus-ring","--ui-color-accent","--ui-color-accent-subtle"];
+    const statuses = ["--ui-color-success","--ui-color-warning","--ui-color-danger","--ui-color-info","--ui-color-status-neutral","--ui-color-success-subtle","--ui-color-warning-subtle","--ui-color-danger-subtle","--ui-color-info-subtle"];
+    const ramp = ["0","50","100","200","300","400","500","600","700","800","900","950","1000"].map((step) => `--ui-color-neutral-${step}`);
+    const viz = Array.from({ length: 10 }, (_, i) => `--ui-color-viz-${i + 1}`);
+
+    function render() {
+      paintSwatches("surface-swatches", surfaces);
+      paintSwatches("status-swatches", statuses);
+      paintSwatches("ramp", ramp);
+      paintSwatches("viz", viz);
+      const type = document.getElementById("type");
+      type.replaceChildren();
+      ["xs","sm","md","lg","xl","2xl","3xl"].forEach((step) => {
+        const row = document.createElement("div");
+        row.className = "type-row";
+        const size = getComputedStyle(document.documentElement).getPropertyValue(`--ui-font-size-${step}`).trim();
+        const line = getComputedStyle(document.documentElement).getPropertyValue(`--ui-font-line-${step}`).trim();
+        row.innerHTML = `<code class="token">${step} · ${size}/${line}</code><div style="font-size:var(--ui-font-size-${step});line-height:var(--ui-font-line-${step})">The quick brown fox jumps</div>`;
+        type.append(row);
+      });
+      const space = document.getElementById("space");
+      space.replaceChildren();
+      ["1","2","3","4","5","6","8","10","12"].forEach((step) => {
+        const px = getComputedStyle(document.documentElement).getPropertyValue(`--ui-space-${step}`).trim();
+        const row = document.createElement("div");
+        row.className = "space-row";
+        row.innerHTML = `<code class="token">space-${step}</code><span class="meta">${px}</span><div class="space-bar" style="width:var(--ui-space-${step})"></div>`;
+        space.append(row);
+      });
+      const radius = document.getElementById("radius");
+      radius.replaceChildren();
+      ["sm","md","lg","xl","2xl","full","control"].forEach((step) => {
+        const box = document.createElement("div");
+        box.className = "radius-box";
+        box.style.borderRadius = `var(--ui-radius-${step})`;
+        box.textContent = step;
+        radius.append(box);
+      });
+      const elev = document.getElementById("elev");
+      elev.replaceChildren();
+      ["0","1","2","3","4"].forEach((step) => {
+        const box = document.createElement("div");
+        box.className = "elev";
+        box.style.boxShadow = `var(--ui-shadow-${step})`;
+        box.textContent = `shadow ${step}`;
+        elev.append(box);
+      });
+      const z = document.getElementById("z");
+      z.replaceChildren();
+      ["base","sticky","dropdown","popover","overlay","toast","tooltip"].forEach((name) => {
+        const row = document.createElement("div");
+        row.className = "z-step";
+        const value = getComputedStyle(document.documentElement).getPropertyValue(`--ui-z-${name}`).trim();
+        row.innerHTML = `<strong>${name}</strong><code class="token">${value}</code>`;
+        z.append(row);
+      });
+    }
+    render();
+    document.addEventListener("click", (event) => {
+      if (event.target.closest("[data-set-theme], [data-set-density]")) requestAnimationFrame(render);
+    });
+  </script>
+</body>
+</html>

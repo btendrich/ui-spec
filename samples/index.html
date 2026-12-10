@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-spec="1.0.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>UI Spec — Samples</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="samples.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var t = q.get("theme") || localStorage.getItem("ui-spec.sample.theme") || "dark";
+      var fallback = document.documentElement.getAttribute("data-default-density") || "compact";
+      var d = q.get("density") || localStorage.getItem("ui-spec.sample.density") || fallback;
+      if (t !== "light" && t !== "dark" && t !== "system") t = "dark";
+      if (d !== "compact" && d !== "comfortable") d = fallback;
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-density", d);
+    })();
+  </script>
+</head>
+<body>
+  <header class="specbar">
+    <a class="specbar-brand" href="index.html">UI Spec <span>1.0.0</span></a>
+    <nav class="specbar-nav" aria-label="Samples">
+      <a href="foundations.html">Foundations</a>
+      <a href="buttons-controls.html">Controls</a>
+      <a href="forms.html">Forms</a>
+      <a href="tables.html">Tables</a>
+      <a href="overlays.html">Overlays</a>
+      <a href="app-shell.html">App shell</a>
+      <a href="mobile.html">Mobile</a>
+    </nav>
+    <div class="specbar-toggles">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="dark">Dark</button>
+        <button type="button" data-set-theme="light">Light</button>
+      </div>
+      <div class="seg" role="group" aria-label="Density">
+        <button type="button" data-set-density="compact">Compact</button>
+        <button type="button" data-set-density="comfortable">Comfortable</button>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <p class="meta">Version 1.0.0 · plain CSS, no build</p>
+      <h1>A portable UI specification</h1>
+      <p class="lead">Dark by default, with an equal light theme. Compact on the desktop, comfortable on a phone. One accent, and a focus ring that does not follow it.</p>
+    </div>
+    <div class="gallery">
+      <a class="card" href="foundations.html"><h2>Foundations</h2><p class="muted">Color, type, space, radius, elevation, and the z-index scale.</p></a>
+      <a class="card" href="buttons-controls.html"><h2>Controls</h2><p class="muted">Buttons, fields, checks, switches, segmented controls, and chips.</p></a>
+      <a class="card" href="forms.html"><h2>Forms</h2><p class="muted">Validation, an error summary, field widths, and a dirty-state guard.</p></a>
+      <a class="card" href="tables.html"><h2>Tables</h2><p class="muted">Sort, resize, range selection, and empty, loading, and error states.</p></a>
+      <a class="card" href="overlays.html"><h2>Overlays</h2><p class="muted">A focus-trapped modal, a confirm, a popover, a menu, and toasts.</p></a>
+      <a class="card" href="app-shell.html"><h2>App shell</h2><p class="muted">Sidebar, main column, and a fixed inspector. Both panes resize and remember.</p></a>
+      <a class="card" href="mobile.html"><h2>Mobile</h2><p class="muted">Optional phone surface: tab bar, list, bottom sheet, and swipe with buttons.</p></a>
+    </div>
+    <section class="card">
+      <h2>Accent</h2>
+      <p class="muted" style="margin-bottom: var(--ui-space-3)">Section accents recolor this card only. The focus ring stays put.</p>
+      <div class="row">
+        <button type="button" class="btn btn-secondary" data-accent-demo="teal">Teal</button>
+        <button type="button" class="btn btn-secondary" data-accent-demo="forest">Forest</button>
+        <button type="button" class="btn btn-secondary" data-accent-demo="copper">Copper</button>
+        <button type="button" class="btn btn-primary" id="accent-primary">Primary</button>
+      </div>
+    </section>
+  </main>
+  <script src="samples.js"></script>
+  <script>
+    document.querySelectorAll("[data-accent-demo]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("accent-primary").closest("section").dataset.accent = button.dataset.accentDemo;
+      });
+    });
+  </script>
+</body>
+</html>
