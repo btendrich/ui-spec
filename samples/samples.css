@@ -1,4 +1,7 @@
-/* Sample chrome. Uses only tokens/tokens.css custom properties. */
+/* Sample chrome. Component rules use tokens/tokens.css.
+   A few measurements are the sample frame, not product tokens: the phone
+   bezel radius (28px), the phone width, the switch track, and gallery sizes.
+   Type, spacing, and padding use the font and space tokens. */
 
 *,
 *::before,
@@ -523,7 +526,7 @@ table.data tbody tr:focus-visible td:first-child { box-shadow: inset var(--ui-si
 .col-sep {
   position: absolute;
   top: 0;
-  right: -12px;
+  right: calc(var(--ui-size-handle-hit) / -2);
   width: var(--ui-size-handle-hit);
   height: 100%;
   border: 0;
@@ -692,6 +695,15 @@ table.data tbody tr:focus-visible td:first-child { box-shadow: inset var(--ui-si
 
 /* Foundations */
 
+.scope-selected {
+  background: var(--ui-color-selected);
+  color: var(--ui-color-text-primary);
+  padding: var(--ui-space-1) var(--ui-space-2);
+  border-radius: var(--ui-radius-sm);
+}
+.scope-disabled { color: var(--ui-color-text-disabled); }
+.scope-grid { border-top: var(--ui-border-width-strong) solid var(--ui-color-chart-grid); padding-top: var(--ui-space-2); }
+
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--ui-space-2); }
 .swatch {
   border-radius: var(--ui-radius-md);
@@ -703,7 +715,7 @@ table.data tbody tr:focus-visible td:first-child { box-shadow: inset var(--ui-si
 .swatch figcaption { padding: var(--ui-space-2); display: flex; flex-direction: column; gap: 2px; }
 .swatch code, code.token {
   font-family: var(--ui-font-family-mono);
-  font-size: 11px;
+  font-size: var(--ui-font-size-xs);
   color: var(--ui-color-text-tertiary);
 }
 .type-row { display: grid; grid-template-columns: 8rem 1fr; gap: var(--ui-space-4); align-items: baseline; padding: var(--ui-space-2) 0; border-bottom: var(--ui-border-width) solid var(--ui-color-border-subtle); }
@@ -874,7 +886,7 @@ body.fit { height: 100%; overflow: hidden; display: flex; flex-direction: column
 
 .list-row {
   display: grid;
-  grid-template-columns: 28px 1.4fr 1fr 0.8fr;
+  grid-template-columns: var(--ui-size-row) 1.4fr 1fr 0.8fr;
   gap: var(--ui-space-3);
   align-items: center;
   height: var(--ui-size-row);
@@ -947,7 +959,7 @@ body.fit { height: 100%; overflow: hidden; display: flex; flex-direction: column
   height: min(780px, calc(100vh - 140px));
   background: var(--ui-color-surface-0);
   border: var(--ui-border-width) solid var(--ui-color-border-strong);
-  border-radius: 28px;
+  border-radius: 28px; /* sample-only device bezel, not a radius token */
   box-shadow: var(--ui-shadow-4);
   overflow: hidden;
   display: flex;
@@ -959,20 +971,20 @@ body.fit { height: 100%; overflow: hidden; display: flex; flex-direction: column
   flex: none;
   display: flex;
   align-items: center;
-  padding-left: 12px;
-  padding-right: 12px;
+  padding-left: var(--ui-space-3);
+  padding-right: var(--ui-space-3);
   background: var(--ui-color-surface-1);
 }
 .phone-top {
-  padding-top: 16px;
-  min-height: calc(var(--ui-size-topbar) + 16px);
+  padding-top: var(--ui-space-4);
+  min-height: calc(var(--ui-size-topbar) + var(--ui-space-4));
   border-bottom: var(--ui-border-width) solid var(--ui-color-border-subtle);
   gap: var(--ui-space-2);
 }
 .tabbar {
   border-top: var(--ui-border-width) solid var(--ui-color-border-subtle);
-  padding-bottom: 16px;
-  height: calc(var(--ui-size-tabbar) + 16px);
+  padding-bottom: var(--ui-space-4);
+  height: calc(var(--ui-size-tabbar) + var(--ui-space-4));
   justify-content: space-around;
 }
 .tab {

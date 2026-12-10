@@ -201,73 +201,73 @@ Sequential steps are one ramp. Step 0 must clear 3:1 on the dark chart surface. 
 | Pair | Foreground | Background | Ratio | Required |
 | --- | --- | --- | ---: | ---: |
 | text.primary on surface.0 | `#211f1a` | `#f1f0ec` | 14.44 | 4.5 |
-| text.primary on surface.1 | `#211f1a` | `#fdfcfa` | 16.06 | 4.5 |
-| text.primary on surface.2 | `#211f1a` | `#e4e3dd` | 12.80 | 4.5 |
-| text.primary on surface.3 | `#211f1a` | `#fefdfc` | 16.20 | 4.5 |
-| text.primary on surface.inset | `#211f1a` | `#fefdfc` | 16.20 | 4.5 |
+| text.primary on surface.1 | `#211f1a` | `#f7f6f3` | 15.23 | 4.5 |
+| text.primary on surface.2 | `#211f1a` | `#fbfaf8` | 15.78 | 4.5 |
+| text.primary on surface.3 | `#211f1a` | `#fefdfb` | 16.19 | 4.5 |
+| text.primary on surface.inset | `#211f1a` | `#e4e3dd` | 12.80 | 4.5 |
 | text.secondary on surface.0 | `#4a4841` | `#f1f0ec` | 8.03 | 4.5 |
-| text.secondary on surface.1 | `#4a4841` | `#fdfcfa` | 8.93 | 4.5 |
-| text.secondary on surface.2 | `#4a4841` | `#e4e3dd` | 7.12 | 4.5 |
-| text.secondary on surface.3 | `#4a4841` | `#fefdfc` | 9.01 | 4.5 |
-| text.secondary on surface.inset | `#4a4841` | `#fefdfc` | 9.01 | 4.5 |
+| text.secondary on surface.1 | `#4a4841` | `#f7f6f3` | 8.47 | 4.5 |
+| text.secondary on surface.2 | `#4a4841` | `#fbfaf8` | 8.77 | 4.5 |
+| text.secondary on surface.3 | `#4a4841` | `#fefdfb` | 9.00 | 4.5 |
+| text.secondary on surface.inset | `#4a4841` | `#e4e3dd` | 7.12 | 4.5 |
 | text.tertiary on surface.0 | `#55534b` | `#f1f0ec` | 6.76 | 4.5 |
-| text.tertiary on surface.1 | `#55534b` | `#fdfcfa` | 7.52 | 4.5 |
-| text.tertiary on surface.2 | `#55534b` | `#e4e3dd` | 5.99 | 4.5 |
-| text.tertiary on surface.3 | `#55534b` | `#fefdfc` | 7.58 | 4.5 |
-| text.tertiary on surface.inset | `#55534b` | `#fefdfc` | 7.58 | 4.5 |
+| text.tertiary on surface.1 | `#55534b` | `#f7f6f3` | 7.13 | 4.5 |
+| text.tertiary on surface.2 | `#55534b` | `#fbfaf8` | 7.39 | 4.5 |
+| text.tertiary on surface.3 | `#55534b` | `#fefdfb` | 7.58 | 4.5 |
+| text.tertiary on surface.inset | `#55534b` | `#e4e3dd` | 5.99 | 4.5 |
 | text.disabled on surface.0 | `#55534b` | `#f1f0ec` | 6.76 | 4.5 |
-| text.disabled on surface.1 | `#55534b` | `#fdfcfa` | 7.52 | 4.5 |
-| text.disabled on surface.2 | `#55534b` | `#e4e3dd` | 5.99 | 4.5 |
-| text.disabled on surface.3 | `#55534b` | `#fefdfc` | 7.58 | 4.5 |
-| text.disabled on surface.inset | `#55534b` | `#fefdfc` | 7.58 | 4.5 |
+| text.disabled on surface.1 | `#55534b` | `#f7f6f3` | 7.13 | 4.5 |
+| text.disabled on surface.2 | `#55534b` | `#fbfaf8` | 7.39 | 4.5 |
+| text.disabled on surface.3 | `#55534b` | `#fefdfb` | 7.58 | 4.5 |
+| text.disabled on surface.inset | `#55534b` | `#e4e3dd` | 5.99 | 4.5 |
 | text.placeholder on surface.0 | `#55534b` | `#f1f0ec` | 6.76 | 4.5 |
-| text.placeholder on surface.1 | `#55534b` | `#fdfcfa` | 7.52 | 4.5 |
-| text.placeholder on surface.2 | `#55534b` | `#e4e3dd` | 5.99 | 4.5 |
-| text.placeholder on surface.3 | `#55534b` | `#fefdfc` | 7.58 | 4.5 |
-| text.placeholder on surface.inset | `#55534b` | `#fefdfc` | 7.58 | 4.5 |
+| text.placeholder on surface.1 | `#55534b` | `#f7f6f3` | 7.13 | 4.5 |
+| text.placeholder on surface.2 | `#55534b` | `#fbfaf8` | 7.39 | 4.5 |
+| text.placeholder on surface.3 | `#55534b` | `#fefdfb` | 7.58 | 4.5 |
+| text.placeholder on surface.inset | `#55534b` | `#e4e3dd` | 5.99 | 4.5 |
 | text.on-tooltip on surface.tooltip | `#f3f2ee` | `#23221d` | 14.22 | 4.5 |
 | text.primary on accent-subtle | `#211f1a` | `#e3f5f0` | 14.57 | 4.5 |
 | text.secondary on accent-subtle | `#4a4841` | `#e3f5f0` | 8.10 | 4.5 |
 | accent-fg on surface.0 | `#0a5448` | `#f1f0ec` | 7.76 | 4.5 |
-| accent-fg on surface.1 | `#0a5448` | `#fdfcfa` | 8.63 | 4.5 |
-| accent-fg on surface.2 | `#0a5448` | `#e4e3dd` | 6.88 | 4.5 |
-| accent-fg on surface.3 | `#0a5448` | `#fefdfc` | 8.70 | 4.5 |
+| accent-fg on surface.1 | `#0a5448` | `#f7f6f3` | 8.18 | 4.5 |
+| accent-fg on surface.2 | `#0a5448` | `#fbfaf8` | 8.48 | 4.5 |
+| accent-fg on surface.3 | `#0a5448` | `#fefdfb` | 8.70 | 4.5 |
 | accent-contrast on accent | `#f4fffc` | `#097463` | 5.57 | 4.5 |
 | accent-contrast on accent-hover | `#f4fffc` | `#257c6c` | 4.92 | 4.5 |
 | accent-contrast on accent-active | `#f4fffc` | `#036152` | 7.25 | 4.5 |
 | success-fg on success-subtle | `#005729` | `#e3f4e6` | 7.66 | 4.5 |
 | success-fg on surface.0 | `#005729` | `#f1f0ec` | 7.69 | 4.5 |
-| success-fg on surface.1 | `#005729` | `#fdfcfa` | 8.55 | 4.5 |
-| success-fg on surface.2 | `#005729` | `#e4e3dd` | 6.82 | 4.5 |
-| success-fg on surface.3 | `#005729` | `#fefdfc` | 8.63 | 4.5 |
+| success-fg on surface.1 | `#005729` | `#f7f6f3` | 8.11 | 4.5 |
+| success-fg on surface.2 | `#005729` | `#fbfaf8` | 8.40 | 4.5 |
+| success-fg on surface.3 | `#005729` | `#fefdfb` | 8.62 | 4.5 |
 | success-contrast on success | `#f4fff7` | `#006f36` | 6.16 | 4.5 |
 | text.primary on success-subtle | `#211f1a` | `#e3f4e6` | 14.38 | 4.5 |
 | warning-fg on warning-subtle | `#664605` | `#f8eddc` | 7.42 | 4.5 |
 | warning-fg on surface.0 | `#664605` | `#f1f0ec` | 7.54 | 4.5 |
-| warning-fg on surface.1 | `#664605` | `#fdfcfa` | 8.38 | 4.5 |
-| warning-fg on surface.2 | `#664605` | `#e4e3dd` | 6.68 | 4.5 |
-| warning-fg on surface.3 | `#664605` | `#fefdfc` | 8.46 | 4.5 |
+| warning-fg on surface.1 | `#664605` | `#f7f6f3` | 7.95 | 4.5 |
+| warning-fg on surface.2 | `#664605` | `#fbfaf8` | 8.24 | 4.5 |
+| warning-fg on surface.3 | `#664605` | `#fefdfb` | 8.45 | 4.5 |
 | warning-contrast on warning | `#fff8ef` | `#8c5a00` | 5.57 | 4.5 |
 | text.primary on warning-subtle | `#211f1a` | `#f8eddc` | 14.22 | 4.5 |
 | danger-fg on danger-subtle | `#89211e` | `#ffe9e6` | 7.85 | 4.5 |
 | danger-fg on surface.0 | `#89211e` | `#f1f0ec` | 8.01 | 4.5 |
-| danger-fg on surface.1 | `#89211e` | `#fdfcfa` | 8.90 | 4.5 |
-| danger-fg on surface.2 | `#89211e` | `#e4e3dd` | 7.10 | 4.5 |
-| danger-fg on surface.3 | `#89211e` | `#fefdfc` | 8.99 | 4.5 |
+| danger-fg on surface.1 | `#89211e` | `#f7f6f3` | 8.45 | 4.5 |
+| danger-fg on surface.2 | `#89211e` | `#fbfaf8` | 8.75 | 4.5 |
+| danger-fg on surface.3 | `#89211e` | `#fefdfb` | 8.98 | 4.5 |
 | danger-contrast on danger | `#fff6f5` | `#b02523` | 6.30 | 4.5 |
 | text.primary on danger-subtle | `#211f1a` | `#ffe9e6` | 14.15 | 4.5 |
 | info-fg on info-subtle | `#004f8b` | `#e5f0fc` | 7.31 | 4.5 |
 | info-fg on surface.0 | `#004f8b` | `#f1f0ec` | 7.39 | 4.5 |
-| info-fg on surface.1 | `#004f8b` | `#fdfcfa` | 8.22 | 4.5 |
-| info-fg on surface.2 | `#004f8b` | `#e4e3dd` | 6.56 | 4.5 |
-| info-fg on surface.3 | `#004f8b` | `#fefdfc` | 8.30 | 4.5 |
+| info-fg on surface.1 | `#004f8b` | `#f7f6f3` | 7.80 | 4.5 |
+| info-fg on surface.2 | `#004f8b` | `#fbfaf8` | 8.08 | 4.5 |
+| info-fg on surface.3 | `#004f8b` | `#fefdfb` | 8.29 | 4.5 |
 | info-contrast on info | `#f5f9ff` | `#005ea4` | 6.34 | 4.5 |
 | text.primary on info-subtle | `#211f1a` | `#e5f0fc` | 14.27 | 4.5 |
 | status-neutral-fg on status-neutral-subtle | `#211f1a` | `#e4e3dd` | 12.80 | 4.5 |
 | status-neutral-fg on surface.0 | `#211f1a` | `#f1f0ec` | 14.44 | 4.5 |
-| status-neutral-fg on surface.1 | `#211f1a` | `#fdfcfa` | 16.06 | 4.5 |
-| status-neutral-fg on surface.2 | `#211f1a` | `#e4e3dd` | 12.80 | 4.5 |
-| status-neutral-fg on surface.3 | `#211f1a` | `#fefdfc` | 16.20 | 4.5 |
+| status-neutral-fg on surface.1 | `#211f1a` | `#f7f6f3` | 15.23 | 4.5 |
+| status-neutral-fg on surface.2 | `#211f1a` | `#fbfaf8` | 15.78 | 4.5 |
+| status-neutral-fg on surface.3 | `#211f1a` | `#fefdfb` | 16.19 | 4.5 |
 | status-neutral-contrast on status-neutral | `#f7f6f3` | `#4a4841` | 8.47 | 4.5 |
 | text.primary on status-neutral-subtle | `#211f1a` | `#e4e3dd` | 12.80 | 4.5 |
 | success-contrast on success-hover | `#f4fff7` | `#008240` | 4.80 | 4.5 |
@@ -282,25 +282,25 @@ Sequential steps are one ramp. Step 0 must clear 3:1 on the dark chart surface. 
 | accent.teal contrast on hover | `#f4fffc` | `#257c6c` | 4.92 | 4.5 |
 | accent.teal contrast on active | `#f4fffc` | `#036152` | 7.25 | 4.5 |
 | accent.teal.fg on surface.0 | `#0a5448` | `#f1f0ec` | 7.76 | 4.5 |
-| accent.teal.fg on surface.1 | `#0a5448` | `#fdfcfa` | 8.63 | 4.5 |
-| accent.teal.fg on surface.2 | `#0a5448` | `#e4e3dd` | 6.88 | 4.5 |
-| accent.teal.fg on surface.3 | `#0a5448` | `#fefdfc` | 8.70 | 4.5 |
+| accent.teal.fg on surface.1 | `#0a5448` | `#f7f6f3` | 8.18 | 4.5 |
+| accent.teal.fg on surface.2 | `#0a5448` | `#fbfaf8` | 8.48 | 4.5 |
+| accent.teal.fg on surface.3 | `#0a5448` | `#fefdfb` | 8.70 | 4.5 |
 | text.primary on accent.teal.subtle | `#211f1a` | `#e3f5f0` | 14.57 | 4.5 |
 | accent.forest contrast on solid | `#f4fff7` | `#067132` | 6.00 | 4.5 |
 | accent.forest contrast on hover | `#f4fff7` | `#187a3b` | 5.27 | 4.5 |
 | accent.forest contrast on active | `#f4fff7` | `#015e28` | 7.78 | 4.5 |
 | accent.forest.fg on surface.0 | `#005725` | `#f1f0ec` | 7.71 | 4.5 |
-| accent.forest.fg on surface.1 | `#005725` | `#fdfcfa` | 8.57 | 4.5 |
-| accent.forest.fg on surface.2 | `#005725` | `#e4e3dd` | 6.83 | 4.5 |
-| accent.forest.fg on surface.3 | `#005725` | `#fefdfc` | 8.65 | 4.5 |
+| accent.forest.fg on surface.1 | `#005725` | `#f7f6f3` | 8.13 | 4.5 |
+| accent.forest.fg on surface.2 | `#005725` | `#fbfaf8` | 8.42 | 4.5 |
+| accent.forest.fg on surface.3 | `#005725` | `#fefdfb` | 8.64 | 4.5 |
 | text.primary on accent.forest.subtle | `#211f1a` | `#e7f4e9` | 14.51 | 4.5 |
 | accent.copper contrast on solid | `#fff8f3` | `#974c00` | 5.96 | 4.5 |
 | accent.copper contrast on hover | `#fff8f3` | `#9f5618` | 5.23 | 4.5 |
 | accent.copper contrast on active | `#fff8f3` | `#7f3e00` | 7.71 | 4.5 |
 | accent.copper.fg on surface.0 | `#773a00` | `#f1f0ec` | 7.71 | 4.5 |
-| accent.copper.fg on surface.1 | `#773a00` | `#fdfcfa` | 8.57 | 4.5 |
-| accent.copper.fg on surface.2 | `#773a00` | `#e4e3dd` | 6.83 | 4.5 |
-| accent.copper.fg on surface.3 | `#773a00` | `#fefdfc` | 8.65 | 4.5 |
+| accent.copper.fg on surface.1 | `#773a00` | `#f7f6f3` | 8.13 | 4.5 |
+| accent.copper.fg on surface.2 | `#773a00` | `#fbfaf8` | 8.42 | 4.5 |
+| accent.copper.fg on surface.3 | `#773a00` | `#fefdfb` | 8.64 | 4.5 |
 | text.primary on accent.copper.subtle | `#211f1a` | `#fdede3` | 14.42 | 4.5 |
 | text.primary on surface.0 + hover | `#211f1a` | `#e5e4e0` | 12.94 | 4.5 |
 | text.primary on surface.0 + active | `#211f1a` | `#dcdbd7` | 11.88 | 4.5 |
@@ -308,90 +308,90 @@ Sequential steps are one ramp. Step 0 must clear 3:1 on the dark chart surface. 
 | text.secondary on surface.0 + active | `#4a4841` | `#dcdbd7` | 6.61 | 4.5 |
 | text.tertiary on surface.0 + hover | `#55534b` | `#e5e4e0` | 6.06 | 4.5 |
 | text.tertiary on surface.0 + active | `#55534b` | `#dcdbd7` | 5.56 | 4.5 |
-| text.primary on surface.1 + hover | `#211f1a` | `#f0efed` | 14.33 | 4.5 |
-| text.primary on surface.1 + active | `#211f1a` | `#e7e5e3` | 13.10 | 4.5 |
-| text.secondary on surface.1 + hover | `#4a4841` | `#f0efed` | 7.96 | 4.5 |
-| text.secondary on surface.1 + active | `#4a4841` | `#e7e5e3` | 7.28 | 4.5 |
-| text.tertiary on surface.1 + hover | `#55534b` | `#f0efed` | 6.71 | 4.5 |
-| text.tertiary on surface.1 + active | `#55534b` | `#e7e5e3` | 6.13 | 4.5 |
-| text.primary on surface.2 + hover | `#211f1a` | `#d9d7d2` | 11.45 | 4.5 |
-| text.primary on surface.2 + active | `#211f1a` | `#d0cfc9` | 10.54 | 4.5 |
-| text.secondary on surface.2 + hover | `#4a4841` | `#d9d7d2` | 6.36 | 4.5 |
-| text.secondary on surface.2 + active | `#4a4841` | `#d0cfc9` | 5.86 | 4.5 |
-| text.tertiary on surface.2 + hover | `#55534b` | `#d9d7d2` | 5.36 | 4.5 |
-| text.tertiary on surface.2 + active | `#55534b` | `#d0cfc9` | 4.94 | 4.5 |
-| text.primary on surface.3 + hover | `#211f1a` | `#f1f0ef` | 14.46 | 4.5 |
-| text.primary on surface.3 + active | `#211f1a` | `#e7e6e5` | 13.21 | 4.5 |
-| text.secondary on surface.3 + hover | `#4a4841` | `#f1f0ef` | 8.04 | 4.5 |
-| text.secondary on surface.3 + active | `#4a4841` | `#e7e6e5` | 7.34 | 4.5 |
-| text.tertiary on surface.3 + hover | `#55534b` | `#f1f0ef` | 6.77 | 4.5 |
-| text.tertiary on surface.3 + active | `#55534b` | `#e7e6e5` | 6.18 | 4.5 |
-| text.primary on surface.inset + hover | `#211f1a` | `#f1f0ef` | 14.46 | 4.5 |
-| text.primary on surface.inset + active | `#211f1a` | `#e7e6e5` | 13.21 | 4.5 |
-| text.secondary on surface.inset + hover | `#4a4841` | `#f1f0ef` | 8.04 | 4.5 |
-| text.secondary on surface.inset + active | `#4a4841` | `#e7e6e5` | 7.34 | 4.5 |
-| text.tertiary on surface.inset + hover | `#55534b` | `#f1f0ef` | 6.77 | 4.5 |
-| text.tertiary on surface.inset + active | `#55534b` | `#e7e6e5` | 6.18 | 4.5 |
+| text.primary on surface.1 + hover | `#211f1a` | `#eae9e6` | 13.56 | 4.5 |
+| text.primary on surface.1 + active | `#211f1a` | `#e1e0dd` | 12.47 | 4.5 |
+| text.secondary on surface.1 + hover | `#4a4841` | `#eae9e6` | 7.54 | 4.5 |
+| text.secondary on surface.1 + active | `#4a4841` | `#e1e0dd` | 6.93 | 4.5 |
+| text.tertiary on surface.1 + hover | `#55534b` | `#eae9e6` | 6.35 | 4.5 |
+| text.tertiary on surface.1 + active | `#55534b` | `#e1e0dd` | 5.84 | 4.5 |
+| text.primary on surface.2 + hover | `#211f1a` | `#eeedeb` | 14.07 | 4.5 |
+| text.primary on surface.2 + active | `#211f1a` | `#e5e4e1` | 12.95 | 4.5 |
+| text.secondary on surface.2 + hover | `#4a4841` | `#eeedeb` | 7.82 | 4.5 |
+| text.secondary on surface.2 + active | `#4a4841` | `#e5e4e1` | 7.20 | 4.5 |
+| text.tertiary on surface.2 + hover | `#55534b` | `#eeedeb` | 6.59 | 4.5 |
+| text.tertiary on surface.2 + active | `#55534b` | `#e5e4e1` | 6.06 | 4.5 |
+| text.primary on surface.3 + hover | `#211f1a` | `#f1f0ee` | 14.46 | 4.5 |
+| text.primary on surface.3 + active | `#211f1a` | `#e7e6e4` | 13.20 | 4.5 |
+| text.secondary on surface.3 + hover | `#4a4841` | `#f1f0ee` | 8.04 | 4.5 |
+| text.secondary on surface.3 + active | `#4a4841` | `#e7e6e4` | 7.34 | 4.5 |
+| text.tertiary on surface.3 + hover | `#55534b` | `#f1f0ee` | 6.77 | 4.5 |
+| text.tertiary on surface.3 + active | `#55534b` | `#e7e6e4` | 6.18 | 4.5 |
+| text.primary on surface.inset + hover | `#211f1a` | `#d9d7d2` | 11.45 | 4.5 |
+| text.primary on surface.inset + active | `#211f1a` | `#d0cfc9` | 10.54 | 4.5 |
+| text.secondary on surface.inset + hover | `#4a4841` | `#d9d7d2` | 6.36 | 4.5 |
+| text.secondary on surface.inset + active | `#4a4841` | `#d0cfc9` | 5.86 | 4.5 |
+| text.tertiary on surface.inset + hover | `#55534b` | `#d9d7d2` | 5.36 | 4.5 |
+| text.tertiary on surface.inset + active | `#55534b` | `#d0cfc9` | 4.94 | 4.5 |
 
 ### UI boundaries (3:1)
 
 | Pair | Foreground | Background | Ratio | Required |
 | --- | --- | --- | ---: | ---: |
 | border.default on surface.0 | `#6b6960` | `#f1f0ec` | 4.83 | 3.0 |
-| border.default on surface.1 | `#6b6960` | `#fdfcfa` | 5.37 | 3.0 |
-| border.default on surface.2 | `#6b6960` | `#e4e3dd` | 4.28 | 3.0 |
-| border.default on surface.inset | `#6b6960` | `#fefdfc` | 5.42 | 3.0 |
+| border.default on surface.1 | `#6b6960` | `#f7f6f3` | 5.09 | 3.0 |
+| border.default on surface.2 | `#6b6960` | `#fbfaf8` | 5.28 | 3.0 |
+| border.default on surface.inset | `#6b6960` | `#e4e3dd` | 4.28 | 3.0 |
 | border.strong on surface.0 | `#4f4d45` | `#f1f0ec` | 7.43 | 3.0 |
 | focus-ring on surface.0 | `#1c1b15` | `#f1f0ec` | 15.13 | 3.0 |
-| border.strong on surface.1 | `#4f4d45` | `#fdfcfa` | 8.26 | 3.0 |
-| focus-ring on surface.1 | `#1c1b15` | `#fdfcfa` | 16.83 | 3.0 |
-| border.strong on surface.2 | `#4f4d45` | `#e4e3dd` | 6.59 | 3.0 |
-| focus-ring on surface.2 | `#1c1b15` | `#e4e3dd` | 13.42 | 3.0 |
-| border.strong on surface.3 | `#4f4d45` | `#fefdfc` | 8.33 | 3.0 |
-| focus-ring on surface.3 | `#1c1b15` | `#fefdfc` | 16.98 | 3.0 |
-| accent on surface.1 | `#097463` | `#fdfcfa` | 5.55 | 3.0 |
+| border.strong on surface.1 | `#4f4d45` | `#f7f6f3` | 7.84 | 3.0 |
+| focus-ring on surface.1 | `#1c1b15` | `#f7f6f3` | 15.97 | 3.0 |
+| border.strong on surface.2 | `#4f4d45` | `#fbfaf8` | 8.12 | 3.0 |
+| focus-ring on surface.2 | `#1c1b15` | `#fbfaf8` | 16.54 | 3.0 |
+| border.strong on surface.3 | `#4f4d45` | `#fefdfb` | 8.33 | 3.0 |
+| focus-ring on surface.3 | `#1c1b15` | `#fefdfb` | 16.97 | 3.0 |
+| accent on surface.1 | `#097463` | `#f7f6f3` | 5.27 | 3.0 |
 | accent on surface.0 | `#097463` | `#f1f0ec` | 4.99 | 3.0 |
-| success on surface.1 | `#006f36` | `#fdfcfa` | 6.16 | 3.0 |
-| success-border on surface.1 | `#005729` | `#fdfcfa` | 8.55 | 3.0 |
-| warning on surface.1 | `#8c5a00` | `#fdfcfa` | 5.72 | 3.0 |
-| warning-border on surface.1 | `#664605` | `#fdfcfa` | 8.38 | 3.0 |
-| danger on surface.1 | `#b02523` | `#fdfcfa` | 6.53 | 3.0 |
-| danger-border on surface.1 | `#89211e` | `#fdfcfa` | 8.90 | 3.0 |
-| info on surface.1 | `#005ea4` | `#fdfcfa` | 6.53 | 3.0 |
-| info-border on surface.1 | `#004f8b` | `#fdfcfa` | 8.22 | 3.0 |
-| status-neutral-border on surface.1 | `#4f4d45` | `#fdfcfa` | 8.26 | 3.0 |
-| accent.teal.solid on surface.1 | `#097463` | `#fdfcfa` | 5.55 | 3.0 |
-| accent.forest.solid on surface.1 | `#067132` | `#fdfcfa` | 6.00 | 3.0 |
-| accent.copper.solid on surface.1 | `#974c00` | `#fdfcfa` | 6.11 | 3.0 |
+| success on surface.1 | `#006f36` | `#f7f6f3` | 5.84 | 3.0 |
+| success-border on surface.1 | `#005729` | `#f7f6f3` | 8.11 | 3.0 |
+| warning on surface.1 | `#8c5a00` | `#f7f6f3` | 5.43 | 3.0 |
+| warning-border on surface.1 | `#664605` | `#f7f6f3` | 7.95 | 3.0 |
+| danger on surface.1 | `#b02523` | `#f7f6f3` | 6.20 | 3.0 |
+| danger-border on surface.1 | `#89211e` | `#f7f6f3` | 8.45 | 3.0 |
+| info on surface.1 | `#005ea4` | `#f7f6f3` | 6.19 | 3.0 |
+| info-border on surface.1 | `#004f8b` | `#f7f6f3` | 7.80 | 3.0 |
+| status-neutral-border on surface.1 | `#4f4d45` | `#f7f6f3` | 7.84 | 3.0 |
+| accent.teal.solid on surface.1 | `#097463` | `#f7f6f3` | 5.27 | 3.0 |
+| accent.forest.solid on surface.1 | `#067132` | `#f7f6f3` | 5.69 | 3.0 |
+| accent.copper.solid on surface.1 | `#974c00` | `#f7f6f3` | 5.80 | 3.0 |
 
 ### Graphical marks (3:1)
 
 | Pair | Foreground | Background | Ratio | Required |
 | --- | --- | --- | ---: | ---: |
-| viz-1 on surface.1 | `#ac3031` | `#fdfcfa` | 6.36 | 3.0 |
-| viz-2 on surface.1 | `#9c470d` | `#fdfcfa` | 6.17 | 3.0 |
-| viz-3 on surface.1 | `#825b0c` | `#fdfcfa` | 5.93 | 3.0 |
-| viz-4 on surface.1 | `#626a09` | `#fdfcfa` | 5.71 | 3.0 |
-| viz-5 on surface.1 | `#05773b` | `#fdfcfa` | 5.52 | 3.0 |
-| viz-6 on surface.1 | `#097463` | `#fdfcfa` | 5.55 | 3.0 |
-| viz-7 on surface.1 | `#157079` | `#fdfcfa` | 5.65 | 3.0 |
-| viz-8 on surface.1 | `#0465af` | `#fdfcfa` | 5.88 | 3.0 |
-| viz-9 on surface.1 | `#6c4ab3` | `#fdfcfa` | 6.27 | 3.0 |
-| viz-10 on surface.1 | `#973787` | `#fdfcfa` | 6.38 | 3.0 |
-| viz-seq-8 on surface.1 | `#1b3331` | `#fdfcfa` | 13.09 | 3.0 |
+| viz-1 on surface.1 | `#ac3031` | `#f7f6f3` | 6.03 | 3.0 |
+| viz-2 on surface.1 | `#9c470d` | `#f7f6f3` | 5.85 | 3.0 |
+| viz-3 on surface.1 | `#825b0c` | `#f7f6f3` | 5.63 | 3.0 |
+| viz-4 on surface.1 | `#626a09` | `#f7f6f3` | 5.42 | 3.0 |
+| viz-5 on surface.1 | `#05773b` | `#f7f6f3` | 5.24 | 3.0 |
+| viz-6 on surface.1 | `#097463` | `#f7f6f3` | 5.27 | 3.0 |
+| viz-7 on surface.1 | `#157079` | `#f7f6f3` | 5.36 | 3.0 |
+| viz-8 on surface.1 | `#0465af` | `#f7f6f3` | 5.57 | 3.0 |
+| viz-9 on surface.1 | `#6c4ab3` | `#f7f6f3` | 5.95 | 3.0 |
+| viz-10 on surface.1 | `#973787` | `#f7f6f3` | 6.05 | 3.0 |
+| viz-seq-8 on surface.1 | `#1b3331` | `#f7f6f3` | 12.42 | 3.0 |
 
 ## Sequential ramp
 
 | Step | Hex | On dark surface 1 | On light surface 1 |
 | --- | --- | ---: | ---: |
-| 0 | `#e9f5f3` | 15.28 | 1.09 |
-| 1 | `#cce4e1` | 12.79 | 1.30 |
-| 2 | `#a8cdc9` | 9.94 | 1.67 |
-| 3 | `#87b5b1` | 7.53 | 2.21 |
-| 4 | `#649792` | 5.18 | 3.21 |
-| 5 | `#477975` | 3.46 | 4.81 |
-| 6 | `#35615d` | 2.45 | 6.78 |
-| 7 | `#284946` | 1.73 | 9.61 |
-| 8 | `#1b3331` | 1.27 | 13.09 |
+| 0 | `#e9f5f3` | 15.28 | 1.03 |
+| 1 | `#cce4e1` | 12.79 | 1.23 |
+| 2 | `#a8cdc9` | 9.94 | 1.59 |
+| 3 | `#87b5b1` | 7.53 | 2.10 |
+| 4 | `#649792` | 5.18 | 3.04 |
+| 5 | `#477975` | 3.46 | 4.56 |
+| 6 | `#35615d` | 2.45 | 6.44 |
+| 7 | `#284946` | 1.73 | 9.12 |
+| 8 | `#1b3331` | 1.27 | 12.42 |
 
 Checked 338 pairs. 338 passed. 0 failed.

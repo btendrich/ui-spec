@@ -7,10 +7,15 @@
     "./tokens.css": "./tokens/tokens.css",
     "./tokens.json": "./tokens/tokens.json"
   },
+  "bin": {
+    "ui-spec-contrast": "./scripts/contrast.mjs"
+  },
   "files": [
     "tokens/tokens.css",
     "tokens/tokens.json",
     "docs",
+    "samples",
+    "scripts",
     "CHANGELOG.md",
     "README.md"
   ],

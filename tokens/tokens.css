@@ -8,6 +8,9 @@
  * Any other value, or no attribute, stays dark.
  * Set data-density="compact" or data-density="comfortable" to switch density.
  * Set data-accent="teal|forest|copper" on any element to recolor that subtree.
+ * Alias tokens (link, selected, disabled, placeholder, chart, viz-seq) are
+ * repeated on theme and accent selectors so a nested scope does not inherit
+ * the ancestor's already-computed color.
  * The focus ring is not part of the accent group.
  */
 
@@ -163,24 +166,7 @@
   --ui-color-viz-sequential-6: #35615d;
   --ui-color-viz-sequential-7: #284946;
   --ui-color-viz-sequential-8: #1b3331;
-  --ui-color-text-disabled: var(--ui-color-text-tertiary);
-  --ui-color-text-placeholder: var(--ui-color-text-tertiary);
   --ui-color-scrim: #0a0907b8;
-  --ui-color-link: var(--ui-color-accent-fg);
-  --ui-color-selected: var(--ui-color-accent-subtle);
-  --ui-color-viz-seq-0: var(--ui-color-viz-sequential-0);
-  --ui-color-viz-seq-1: var(--ui-color-viz-sequential-1);
-  --ui-color-viz-seq-2: var(--ui-color-viz-sequential-2);
-  --ui-color-viz-seq-3: var(--ui-color-viz-sequential-3);
-  --ui-color-viz-seq-4: var(--ui-color-viz-sequential-4);
-  --ui-color-viz-seq-5: var(--ui-color-viz-sequential-5);
-  --ui-color-viz-seq-6: var(--ui-color-viz-sequential-6);
-  --ui-color-viz-seq-7: var(--ui-color-viz-sequential-7);
-  --ui-color-viz-seq-8: var(--ui-color-viz-sequential-8);
-  --ui-color-chart-grid: var(--ui-color-border-subtle);
-  --ui-color-chart-axis: var(--ui-color-border-default);
-  --ui-color-chart-label: var(--ui-color-text-secondary);
-  --ui-color-chart-tick: var(--ui-color-text-tertiary);
   --ui-font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ui-font-family-mono: ui-monospace, "SF Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
   --ui-font-weight-regular: 400;
@@ -327,6 +313,23 @@
   --ui-shadow-2: 0px 8px 24px 0px #00000066, 0px 0px 0px 1px #00000033;
   --ui-shadow-3: 0px 16px 48px 0px #00000080;
   --ui-shadow-4: 0px 24px 64px 0px #00000099;
+  --ui-color-text-disabled: var(--ui-color-text-tertiary);
+  --ui-color-text-placeholder: var(--ui-color-text-tertiary);
+  --ui-color-link: var(--ui-color-accent-fg);
+  --ui-color-selected: var(--ui-color-accent-subtle);
+  --ui-color-viz-seq-0: var(--ui-color-viz-sequential-0);
+  --ui-color-viz-seq-1: var(--ui-color-viz-sequential-1);
+  --ui-color-viz-seq-2: var(--ui-color-viz-sequential-2);
+  --ui-color-viz-seq-3: var(--ui-color-viz-sequential-3);
+  --ui-color-viz-seq-4: var(--ui-color-viz-sequential-4);
+  --ui-color-viz-seq-5: var(--ui-color-viz-sequential-5);
+  --ui-color-viz-seq-6: var(--ui-color-viz-sequential-6);
+  --ui-color-viz-seq-7: var(--ui-color-viz-sequential-7);
+  --ui-color-viz-seq-8: var(--ui-color-viz-sequential-8);
+  --ui-color-chart-grid: var(--ui-color-border-subtle);
+  --ui-color-chart-axis: var(--ui-color-border-default);
+  --ui-color-chart-label: var(--ui-color-text-secondary);
+  --ui-color-chart-tick: var(--ui-color-text-tertiary);
   --ui-font-size-xs: 12px;
   --ui-font-size-sm: 13px;
   --ui-font-size-md: 14px;
@@ -430,15 +433,32 @@
   --ui-shadow-2: 0px 8px 24px 0px #00000066, 0px 0px 0px 1px #00000033;
   --ui-shadow-3: 0px 16px 48px 0px #00000080;
   --ui-shadow-4: 0px 24px 64px 0px #00000099;
+  --ui-color-text-disabled: var(--ui-color-text-tertiary);
+  --ui-color-text-placeholder: var(--ui-color-text-tertiary);
+  --ui-color-link: var(--ui-color-accent-fg);
+  --ui-color-selected: var(--ui-color-accent-subtle);
+  --ui-color-viz-seq-0: var(--ui-color-viz-sequential-0);
+  --ui-color-viz-seq-1: var(--ui-color-viz-sequential-1);
+  --ui-color-viz-seq-2: var(--ui-color-viz-sequential-2);
+  --ui-color-viz-seq-3: var(--ui-color-viz-sequential-3);
+  --ui-color-viz-seq-4: var(--ui-color-viz-sequential-4);
+  --ui-color-viz-seq-5: var(--ui-color-viz-sequential-5);
+  --ui-color-viz-seq-6: var(--ui-color-viz-sequential-6);
+  --ui-color-viz-seq-7: var(--ui-color-viz-sequential-7);
+  --ui-color-viz-seq-8: var(--ui-color-viz-sequential-8);
+  --ui-color-chart-grid: var(--ui-color-border-subtle);
+  --ui-color-chart-axis: var(--ui-color-border-default);
+  --ui-color-chart-label: var(--ui-color-text-secondary);
+  --ui-color-chart-tick: var(--ui-color-text-tertiary);
 }
 
 [data-theme="light"] {
   color-scheme: light;
   --ui-color-surface-0: #f1f0ec;
-  --ui-color-surface-1: #fdfcfa;
-  --ui-color-surface-2: #e4e3dd;
-  --ui-color-surface-3: #fefdfc;
-  --ui-color-surface-inset: #fefdfc;
+  --ui-color-surface-1: #f7f6f3;
+  --ui-color-surface-2: #fbfaf8;
+  --ui-color-surface-3: #fefdfb;
+  --ui-color-surface-inset: #e4e3dd;
   --ui-color-surface-tooltip: #23221d;
   --ui-color-text-primary: #211f1a;
   --ui-color-text-secondary: #4a4841;
@@ -448,7 +468,7 @@
   --ui-color-border-default: #6b6960;
   --ui-color-border-strong: #4f4d45;
   --ui-color-focus-ring: #1c1b15;
-  --ui-color-skeleton: #e4e3dd;
+  --ui-color-skeleton: #d2d1cb;
   --ui-color-state-hover: #211f1a0f;
   --ui-color-state-active: #211f1a1a;
   --ui-color-accent: var(--ui-color-accent-teal-solid-light);
@@ -505,6 +525,23 @@
   --ui-shadow-2: 0px 8px 24px 0px #1c1b151f, 0px 0px 0px 1px #1c1b1514;
   --ui-shadow-3: 0px 16px 40px 0px #1c1b1529, 0px 0px 0px 1px #1c1b151a;
   --ui-shadow-4: 0px 24px 56px 0px #1c1b1533;
+  --ui-color-text-disabled: var(--ui-color-text-tertiary);
+  --ui-color-text-placeholder: var(--ui-color-text-tertiary);
+  --ui-color-link: var(--ui-color-accent-fg);
+  --ui-color-selected: var(--ui-color-accent-subtle);
+  --ui-color-viz-seq-0: var(--ui-color-viz-sequential-0);
+  --ui-color-viz-seq-1: var(--ui-color-viz-sequential-1);
+  --ui-color-viz-seq-2: var(--ui-color-viz-sequential-2);
+  --ui-color-viz-seq-3: var(--ui-color-viz-sequential-3);
+  --ui-color-viz-seq-4: var(--ui-color-viz-sequential-4);
+  --ui-color-viz-seq-5: var(--ui-color-viz-sequential-5);
+  --ui-color-viz-seq-6: var(--ui-color-viz-sequential-6);
+  --ui-color-viz-seq-7: var(--ui-color-viz-sequential-7);
+  --ui-color-viz-seq-8: var(--ui-color-viz-sequential-8);
+  --ui-color-chart-grid: var(--ui-color-border-subtle);
+  --ui-color-chart-axis: var(--ui-color-border-default);
+  --ui-color-chart-label: var(--ui-color-text-secondary);
+  --ui-color-chart-tick: var(--ui-color-text-tertiary);
 }
 
 [data-density="compact"] {
@@ -577,6 +614,8 @@
   --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-dark);
   --ui-color-accent-fg: var(--ui-color-accent-teal-fg-dark);
   --ui-color-accent-border: var(--ui-color-accent-teal-border-dark);
+  --ui-color-link: var(--ui-color-accent-fg);
+  --ui-color-selected: var(--ui-color-accent-subtle);
 }
 
 [data-accent="forest"] {
@@ -587,6 +626,8 @@
   --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-dark);
   --ui-color-accent-fg: var(--ui-color-accent-forest-fg-dark);
   --ui-color-accent-border: var(--ui-color-accent-forest-border-dark);
+  --ui-color-link: var(--ui-color-accent-fg);
+  --ui-color-selected: var(--ui-color-accent-subtle);
 }
 
 [data-accent="copper"] {
@@ -597,6 +638,8 @@
   --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-dark);
   --ui-color-accent-fg: var(--ui-color-accent-copper-fg-dark);
   --ui-color-accent-border: var(--ui-color-accent-copper-border-dark);
+  --ui-color-link: var(--ui-color-accent-fg);
+  --ui-color-selected: var(--ui-color-accent-subtle);
 }
 
 [data-theme="light"] [data-accent="teal"],
@@ -608,6 +651,8 @@
   --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-light);
   --ui-color-accent-fg: var(--ui-color-accent-teal-fg-light);
   --ui-color-accent-border: var(--ui-color-accent-teal-border-light);
+  --ui-color-link: var(--ui-color-accent-fg);
+  --ui-color-selected: var(--ui-color-accent-subtle);
 }
 
 [data-theme="light"] [data-accent="forest"],
@@ -619,6 +664,8 @@
   --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-light);
   --ui-color-accent-fg: var(--ui-color-accent-forest-fg-light);
   --ui-color-accent-border: var(--ui-color-accent-forest-border-light);
+  --ui-color-link: var(--ui-color-accent-fg);
+  --ui-color-selected: var(--ui-color-accent-subtle);
 }
 
 [data-theme="light"] [data-accent="copper"],
@@ -630,16 +677,18 @@
   --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-light);
   --ui-color-accent-fg: var(--ui-color-accent-copper-fg-light);
   --ui-color-accent-border: var(--ui-color-accent-copper-border-light);
+  --ui-color-link: var(--ui-color-accent-fg);
+  --ui-color-selected: var(--ui-color-accent-subtle);
 }
 
 @media (prefers-color-scheme: light) {
   :root[data-theme="system"] {
     color-scheme: light;
     --ui-color-surface-0: #f1f0ec;
-    --ui-color-surface-1: #fdfcfa;
-    --ui-color-surface-2: #e4e3dd;
-    --ui-color-surface-3: #fefdfc;
-    --ui-color-surface-inset: #fefdfc;
+    --ui-color-surface-1: #f7f6f3;
+    --ui-color-surface-2: #fbfaf8;
+    --ui-color-surface-3: #fefdfb;
+    --ui-color-surface-inset: #e4e3dd;
     --ui-color-surface-tooltip: #23221d;
     --ui-color-text-primary: #211f1a;
     --ui-color-text-secondary: #4a4841;
@@ -649,7 +698,7 @@
     --ui-color-border-default: #6b6960;
     --ui-color-border-strong: #4f4d45;
     --ui-color-focus-ring: #1c1b15;
-    --ui-color-skeleton: #e4e3dd;
+    --ui-color-skeleton: #d2d1cb;
     --ui-color-state-hover: #211f1a0f;
     --ui-color-state-active: #211f1a1a;
     --ui-color-accent: var(--ui-color-accent-teal-solid-light);
@@ -706,6 +755,23 @@
     --ui-shadow-2: 0px 8px 24px 0px #1c1b151f, 0px 0px 0px 1px #1c1b1514;
     --ui-shadow-3: 0px 16px 40px 0px #1c1b1529, 0px 0px 0px 1px #1c1b151a;
     --ui-shadow-4: 0px 24px 56px 0px #1c1b1533;
+    --ui-color-text-disabled: var(--ui-color-text-tertiary);
+    --ui-color-text-placeholder: var(--ui-color-text-tertiary);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+    --ui-color-viz-seq-0: var(--ui-color-viz-sequential-0);
+    --ui-color-viz-seq-1: var(--ui-color-viz-sequential-1);
+    --ui-color-viz-seq-2: var(--ui-color-viz-sequential-2);
+    --ui-color-viz-seq-3: var(--ui-color-viz-sequential-3);
+    --ui-color-viz-seq-4: var(--ui-color-viz-sequential-4);
+    --ui-color-viz-seq-5: var(--ui-color-viz-sequential-5);
+    --ui-color-viz-seq-6: var(--ui-color-viz-sequential-6);
+    --ui-color-viz-seq-7: var(--ui-color-viz-sequential-7);
+    --ui-color-viz-seq-8: var(--ui-color-viz-sequential-8);
+    --ui-color-chart-grid: var(--ui-color-border-subtle);
+    --ui-color-chart-axis: var(--ui-color-border-default);
+    --ui-color-chart-label: var(--ui-color-text-secondary);
+    --ui-color-chart-tick: var(--ui-color-text-tertiary);
   }
   :root[data-theme="system"] [data-accent="teal"],
   :root[data-theme="system"][data-accent="teal"] {
@@ -716,6 +782,8 @@
     --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-light);
     --ui-color-accent-fg: var(--ui-color-accent-teal-fg-light);
     --ui-color-accent-border: var(--ui-color-accent-teal-border-light);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
   }
 
   :root[data-theme="system"] [data-accent="forest"],
@@ -727,6 +795,8 @@
     --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-light);
     --ui-color-accent-fg: var(--ui-color-accent-forest-fg-light);
     --ui-color-accent-border: var(--ui-color-accent-forest-border-light);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
   }
 
   :root[data-theme="system"] [data-accent="copper"],
@@ -738,6 +808,8 @@
     --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-light);
     --ui-color-accent-fg: var(--ui-color-accent-copper-fg-light);
     --ui-color-accent-border: var(--ui-color-accent-copper-border-light);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
   }
 
 }

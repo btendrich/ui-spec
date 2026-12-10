@@ -75,6 +75,16 @@ node scripts/contrast.mjs               # print ratios, fail under WCAG 2.2 AA, 
 node scripts/contrast.mjs --write       # refresh docs/contrast.md
 ```
 
+From an installed package, the same check is the `ui-spec-contrast` command:
+
+```sh
+npx ui-spec-contrast
+node node_modules/ui-spec/scripts/contrast.mjs
+node node_modules/ui-spec/scripts/contrast.mjs --tokens ./app-tokens.json
+```
+
+`--tokens` deep-merges that JSON onto the shipped tokens and checks the result. It does not rewrite `docs/contrast.md`. The file can be a full token document or only the groups the app overrides. Pass `--tokens` to `node node_modules/ui-spec/scripts/contrast.mjs` or to `ui-spec-contrast` directly. `npx` may treat the flag as its own.
+
 Text pairs must be at least 4.5:1. Large text and UI boundaries must be at least 3:1. The ratios are listed in [`docs/contrast.md`](docs/contrast.md).
 
 ## Samples
@@ -91,6 +101,8 @@ Text pairs must be at least 4.5:1. Large text and UI boundaries must be at least
 | [samples/mobile.html](samples/mobile.html) | Phone frame, tab bar, list, sheet, swipe |
 
 Each page has a theme toggle and a density toggle. The choices persist in `localStorage` under `ui-spec.sample.*`.
+
+`samples/mobile.html` sets `data-default-density="comfortable"` so the phone frame opens in the phone density. That attribute is sample-only. It is not part of the spec. An app sets `data-density`.
 
 ## Origins
 

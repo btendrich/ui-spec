@@ -29,15 +29,15 @@ These hues are also the pool for [app-defined statuses](foundations.md#app-defin
 
 | Step | Hex | Against dark surface 1 | Against light surface 1 |
 | --- | --- | --- | --- |
-| 0 | `#e9f5f3` | 15.28 | 1.09 |
-| 1 | `#cce4e1` | 12.79 | 1.30 |
-| 2 | `#a8cdc9` | 9.94 | 1.67 |
-| 3 | `#87b5b1` | 7.53 | 2.21 |
-| 4 | `#649792` | 5.18 | 3.21 |
-| 5 | `#477975` | 3.46 | 4.81 |
-| 6 | `#35615d` | 2.45 | 6.78 |
-| 7 | `#284946` | 1.73 | 9.61 |
-| 8 | `#1b3331` | 1.27 | 13.09 |
+| 0 | `#e9f5f3` | 15.28 | 1.03 |
+| 1 | `#cce4e1` | 12.79 | 1.23 |
+| 2 | `#a8cdc9` | 9.94 | 1.59 |
+| 3 | `#87b5b1` | 7.53 | 2.10 |
+| 4 | `#649792` | 5.18 | 3.04 |
+| 5 | `#477975` | 3.46 | 4.56 |
+| 6 | `#35615d` | 2.45 | 6.44 |
+| 7 | `#284946` | 1.73 | 9.12 |
+| 8 | `#1b3331` | 1.27 | 12.42 |
 
 Step 0 clears 3:1 on the dark chart surface. Step 8 clears 3:1 on the light chart surface. Middle steps are the heat. A cell that does not clear 3:1 against the chart background **must** also carry a 1px `--ui-color-chart-grid` stroke, or the encoding **must** include a label.
 

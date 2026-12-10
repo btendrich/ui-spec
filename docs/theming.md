@@ -17,6 +17,10 @@ The system preference is honored only when the app opts in with `data-theme="sys
 
 Both themes set `color-scheme` so native controls match.
 
+A nested element **may** set `data-theme` to reset that subtree. `data-theme="dark"` inside a light page restores the dark semantic colors. `data-theme="light"` inside a dark page applies the light colors. Alias tokens are declared again on those selectors. A custom property inherits its computed value, so an alias that lived only on `:root` would keep the ancestor's color. The repeated declaration makes `var()` resolve in the nested scope. This covers `--ui-color-link`, `--ui-color-selected`, `--ui-color-text-disabled`, `--ui-color-text-placeholder`, `--ui-color-chart-*`, and `--ui-color-viz-seq-*`.
+
+`data-theme="system"` stays on `<html>`. A nested element uses `dark` or `light`.
+
 ## Density
 
 | Attribute | Default for | Body | Controls | Rows | Minimum target |
@@ -42,13 +46,15 @@ These tokens move together. The focus ring is not one of them.
 | `--ui-color-accent-fg` | Accent-colored text and links on a surface |
 | `--ui-color-accent-border` | Accent boundary |
 
-A new accent **must** meet the same contrast floors as the shipped presets, in both themes: contrast text at 4.5:1 on solid, hover, and active; solid at 3:1 against surface 0 and surface 1; `accent-fg` at 4.5:1 on surfaces 0–3; primary text at 4.5:1 on `accent-subtle`. Run `scripts/contrast.mjs` as the model and extend it for the new preset.
+A new accent **must** meet the same contrast floors as the shipped presets, in both themes: contrast text at 4.5:1 on solid, hover, and active; solid at 3:1 against surface 0 and surface 1; `accent-fg` at 4.5:1 on surfaces 0–3; primary text at 4.5:1 on `accent-subtle`. Run `npx ui-spec-contrast` as the model and extend it for the new preset. In this repo that command is `node scripts/contrast.mjs`.
 
 ```html
 <section data-accent="copper">…</section>
 ```
 
-A custom preset sets the same seven custom properties, for dark and for light. Copy the shape of `[data-accent="copper"]` in `tokens/tokens.css`. Do not publish a preset until `scripts/contrast.mjs` (extended with that preset) passes.
+`data-accent` recolors the accent group, `--ui-color-link`, and `--ui-color-selected` in that subtree. It does not change surfaces or status colors. Inside a light theme the light accent values win. Inside a dark theme the dark accent values win. Those aliases are declared on the accent selector so the subtree does not keep the page accent.
+
+A custom preset sets the same seven custom properties, for dark and for light, and repeats the link and selected aliases. Copy the shape of `[data-accent="copper"]` in `tokens/tokens.css`. Do not publish a preset until `npx ui-spec-contrast` (extended with that preset) passes. In this repo that command is `node scripts/contrast.mjs`.
 
 ## Naming
 
@@ -66,7 +72,7 @@ In the JSON file:
 - A token's `$value` is the dark theme and the compact density.
 - `$extensions.mode.light` is the light value.
 - `$extensions.density.comfortable` is the comfortable value.
-- `{path.to.token}` is an alias. In CSS it becomes `var(--ui-…)`, so theme and density still cascade.
+- `{path.to.token}` is an alias. In CSS it becomes `var(--ui-…)`. The generator also repeats that declaration on `[data-theme]` and, when the alias points at the accent, on `[data-accent]`, so a nested scope resolves it.
 
 Groups follow the [W3C Design Tokens](https://www.designtokens.org/tr/drafts/format/) style: `$type`, `$value`, `$description`, and `$extensions`.
 
@@ -77,3 +83,5 @@ Groups follow the [W3C Design Tokens](https://www.designtokens.org/tr/drafts/for
 ```
 
 `data-ui-spec` names the contract version. It does not switch tokens.
+
+`data-default-density` is not a spec attribute. The phone sample uses it so that page opens comfortable before the visitor picks a density. An app sets `data-density`.

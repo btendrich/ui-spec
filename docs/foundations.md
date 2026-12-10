@@ -29,12 +29,12 @@ Elevation is a surface step. Shadows reinforce it. They are not the only signal.
 | Token | Dark | Light | Use |
 | --- | --- | --- | --- |
 | `--ui-color-surface-0` | `#131310` | `#f1f0ec` | App canvas |
-| `--ui-color-surface-1` | `#1d1c18` | `#fdfcfa` | Main content, cards |
-| `--ui-color-surface-2` | `#262521` | `#e4e3dd` | Sidebar, wells, raised groups |
-| `--ui-color-surface-3` | `#35342f` | `#fefdfc` | Menus, popovers, dialogs |
-| `--ui-color-surface-inset` | `#0f0e0c` | `#fefdfc` | Field fill |
+| `--ui-color-surface-1` | `#1d1c18` | `#f7f6f3` | Main content, cards |
+| `--ui-color-surface-2` | `#262521` | `#fbfaf8` | Sidebar and raised groups |
+| `--ui-color-surface-3` | `#35342f` | `#fefdfb` | Menus, popovers, dialogs |
+| `--ui-color-surface-inset` | `#0f0e0c` | `#e4e3dd` | Field fill, recessed below the canvas |
 | `--ui-color-surface-tooltip` | `#4f4d46` | `#23221d` | Tooltips |
-| `--ui-color-skeleton` | `#2a2924` | `#e4e3dd` | Loading skeletons |
+| `--ui-color-skeleton` | `#2a2924` | `#d2d1cb` | Loading skeletons |
 | `--ui-color-scrim` | `#0a0907b8` | `#0a0907b8` | Modal backdrop |
 
 | Level | Surface | Shadow |
@@ -45,7 +45,7 @@ Elevation is a surface step. Shadows reinforce it. They are not the only signal.
 | 3 | dialogs | `--ui-shadow-3` |
 | 4 | the topmost popover, when a shadow is needed above a dialog | `--ui-shadow-4` |
 
-In dark theme the surface step does most of the work and the shadow is heavier. In light theme the shadow and a hairline are what separate white panels.
+In both themes the elevation order is inset, then surface 0, 1, 2, and 3. A higher step is lighter. In dark theme that step does most of the work and the shadow is heavier. In light theme the steps stay distinct, and the shadow plus a hairline separate panels that sit close together.
 
 ### Text
 

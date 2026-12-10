@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,7 +7,33 @@ import { blend, contrast, hexChannels, loadTokens, resolve } from "./tokens-lib.
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const jsonFile = path.join(rootDir, "tokens", "tokens.json");
 const docFile = path.join(rootDir, "docs", "contrast.md");
-const root = loadTokens(jsonFile);
+
+function mergeTokens(base, extra) {
+  if (Array.isArray(extra)) return extra.slice();
+  if (!extra || typeof extra !== "object") return extra;
+  if (!base || typeof base !== "object" || Array.isArray(base)) return extra;
+  const out = { ...base };
+  for (const [key, value] of Object.entries(extra)) {
+    if (key.startsWith("$") && key !== "$extensions") out[key] = value;
+    else out[key] = mergeTokens(base[key], value);
+  }
+  return out;
+}
+
+const shipped = loadTokens(jsonFile);
+const tokenFlag = process.argv.indexOf("--tokens");
+let root = shipped;
+let checkDoc = true;
+if (tokenFlag !== -1) {
+  const file = process.argv[tokenFlag + 1];
+  if (!file || file.startsWith("-")) {
+    console.error("Usage: ui-spec-contrast [--tokens path.json] [--write]");
+    process.exit(1);
+  }
+  root = mergeTokens(shipped, loadTokens(path.resolve(file)));
+  checkDoc = false;
+  console.log(`Checking ${file} merged onto the shipped tokens.`);
+}
 
 const SURFACES = [
   "semantic.color.surface.0",
@@ -382,11 +409,11 @@ md += "\n";
 const passed = rows.filter((row) => row.pass).length;
 md += `Checked ${rows.length} pairs. ${passed} passed. ${failures.length} failed.\n`;
 
-if (process.argv.includes("--write")) {
+if (process.argv.includes("--write") && checkDoc) {
   fs.mkdirSync(path.dirname(docFile), { recursive: true });
   fs.writeFileSync(docFile, md);
   console.log(`Wrote ${path.relative(rootDir, docFile)}`);
-} else if (fs.existsSync(docFile) && fs.readFileSync(docFile, "utf8") !== md) {
+} else if (checkDoc && fs.existsSync(docFile) && fs.readFileSync(docFile, "utf8") !== md) {
   console.error("docs/contrast.md is stale. Run: node scripts/contrast.mjs --write");
   failures.push({ name: "docs/contrast.md stale" });
 }

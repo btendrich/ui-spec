@@ -44,12 +44,9 @@ A source qualifier is the word "Automatic" or "Manual", not a parenthetical suff
 
 | Concept | Desk | Phone | Never say |
 | --- | --- | --- | --- |
-| A request waiting on the person | offer | offer | ask, request |
-| The person accepted | confirmed | confirmed | accepted |
-| The work is finished | completed | completed | done |
-| The person said no | declined | declined | rejected |
-| The work was called off | cancelled | cancelled | canceled |
-| How the status was set | Automatic, Manual | — | (auto), (manual) |
+| The place a person works | workspace | workspace | project |
+| The person who signs in | member | member | user |
+| The thing they are editing | record | record | item, object |
 ```
 
-The row "say offer, never ask" is the template. Replace the rows. Do not leave two words in use for one concept.
+The row "say workspace, never project" is the template. Replace the rows with the app's words. Do not leave two words in use for one concept.
