@@ -16,14 +16,17 @@ Use the smallest surface that can do the job.
 
 ## Modal sizes
 
-| Size | Max width | Use |
-| --- | --- | --- |
-| sm | 24rem | Confirm |
-| md | 28rem | A short form |
-| lg | 32rem | A standard form |
-| xl | 36rem | A wide form |
+| Size | Max width | Max height | Use |
+| --- | --- | --- | --- |
+| sm | 24rem | the dialog cap below | Confirm |
+| md | 28rem | the dialog cap below | A short form |
+| lg | 32rem | the dialog cap below | A standard form |
+| xl | 36rem | the dialog cap below | A wide form |
+| workspace | `--ui-size-dialog-workspace` (72rem), and no wider than the viewport minus two `--ui-space-4` | `min(--ui-size-dialog-workspace-height, calc(100dvh - 2 * --ui-space-4))` | A two-pane tool |
 
 The dialog also caps at `calc(100dvh - 2 * --ui-space-4)`. Body content scrolls inside the dialog. The header and the button row stay put. Radius is `--ui-radius-xl`. Shadow is `--ui-shadow-3`. Padding is `--ui-space-4`.
+
+A workspace dialog is for a two-pane tool that configures the current view and then returns to it: a list and its settings, a source pane and a result pane. Prefer a page when the task is a destination of its own, when it needs the shell's primary navigation for a long session, or when it would be the only thing on screen beyond a short configuration. Ordinary confirms stay `sm`. Avoid stacking a second dialog on a workspace dialog; a confirm opened from it is the one case that is normal.
 
 ## Behavior
 

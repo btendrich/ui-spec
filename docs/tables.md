@@ -4,7 +4,7 @@
 
 Row height is `--ui-size-row`: 28px compact, 48px comfortable. Header cells use the same height. Text is `--ui-font-size-sm` in the body and `--ui-font-size-xs` in the header. Numbers use tabular figures and align to the end of the cell. Text aligns to the start.
 
-A timeline-like row uses the same minimum. It **may** be resized taller. It **must not** be resized below `--ui-size-row`.
+A dense track or timeline row is the exception. It uses `--ui-size-track-row` (24px) and **may** be resized taller, down to that token and no further. The exception applies only when the row is not the primary tap target on touch and keyboard navigation is provided. A table row and a list row stay on `--ui-size-row`. See [Theming](theming.md#density).
 
 ## Sticky header
 

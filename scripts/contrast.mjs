@@ -328,6 +328,16 @@ add(
       3,
     );
   }
+  for (let i = 1; i <= 6; i += 1) {
+    add(
+      "text",
+      theme,
+      `shade-ink-${i} on shade-${i}`,
+      color(`semantic.color.shade-ink-${i}`, theme),
+      color(`semantic.color.shade-${i}`, theme),
+      4.5,
+    );
+  }
   for (const preset of PRESETS) {
     add(
       "boundary",

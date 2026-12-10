@@ -43,6 +43,28 @@ Step 0 clears 3:1 on the dark chart surface. Step 8 clears 3:1 on the light char
 
 Text on a sequential cell uses `--ui-color-text-primary` of the theme whose surface the cell clears 4.5:1 against. If neither theme's primary text clears 4.5:1, the cell has no text; the value is in the tooltip or the legend.
 
+## Shaded categories
+
+A shaded category is one family at several degrees: rate steps, grades, tiers. It is not a status and not the sequential ramp above.
+
+1. Pick one hue.
+2. Build 4 to 8 steps, lightest to darkest, per theme. Only luminance changes.
+3. Each step has an ink, dark or light, that clears 4.5:1 on that step in that theme.
+4. A label or a legend names the step. Color is not the only signal.
+5. Do not reuse `--ui-color-viz-seq-*`. That ramp encodes magnitude on a chart. A shaded category encodes membership in one family.
+6. Check every ink/step pair before shipping.
+
+The shipped example is one muted sea-green family, `--ui-color-shade-1` through `--ui-color-shade-6`, with `--ui-color-shade-ink-1` through `--ui-color-shade-ink-6`. An app that needs a different hue copies this shape and runs the contrast check.
+
+| Step | Dark fill | Dark ink | Dark ratio | Light fill | Light ink | Light ratio |
+| --- | --- | --- | ---: | --- | --- | ---: |
+| 1 | `#9cd3c8` | `#211f1a` | 9.85 | `#cee9e3` | `#211f1a` | 12.85 |
+| 2 | `#72c0b0` | `#211f1a` | 7.75 | `#a4d6cc` | `#211f1a` | 10.25 |
+| 3 | `#4ca996` | `#211f1a` | 5.82 | `#79c3b4` | `#211f1a` | 8.06 |
+| 4 | `#469b8a` | `#211f1a` | 4.95 | `#4ca996` | `#211f1a` | 5.82 |
+| 5 | `#337164` | `#f7f6f3` | 5.27 | `#2f6a5e` | `#f7f6f3` | 5.81 |
+| 6 | `#234d45` | `#f7f6f3` | 8.76 | `#234d45` | `#f7f6f3` | 8.76 |
+
 ## Axes and grid
 
 | Token | Points at | Use |

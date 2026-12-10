@@ -7,10 +7,22 @@ One rule.
 **Offer undo instead of a confirm** when all of these are true:
 
 - The action can be undone in one step.
-- The undo is actually offered, in a toast, for at least 8 seconds.
+- The undo is actually offered, either in a toast for at least 8 seconds or on a persistent undo stack (below).
 - No other person is notified or affected.
 
 If undo is not really implemented, use a confirm.
+
+An action that notifies or messages another person **always** asks for a confirm, including inside a dense editor that has an undo stack. Sending, asking, or stopping a message is not covered by undo alone.
+
+## Undo stack
+
+A dense editor, such as a track grid or a timeline, **may** use a persistent undo stack instead of a per-action confirm and instead of an 8-second toast.
+
+- The stack is visible. An Undo control stays in the editor and names the action it will reverse ("Undo move"). A count or a short list **may** show more than the last action.
+- `{mod}+Z` undoes. `{mod}+Shift+Z` redoes. Both appear in the cheat sheet under Edit. See [Keyboard](keyboard.md).
+- The control stays for the session. It does not disappear after 8 seconds.
+- Edits the stack can reverse do not each ask for a confirm.
+- An action that notifies or messages another person still asks for a confirm.
 
 ## Copy
 

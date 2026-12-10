@@ -2,7 +2,7 @@
 
 **This section is optional.** It applies only to an app that has a phone surface. A desktop-only app ignores it.
 
-The phone surface uses comfortable density: 16px body, 44px minimum targets, 48px rows.
+The phone surface uses comfortable density: 16px body, 44px minimum targets, 48px rows. A 24px track row is a desktop exception for a grid that is not the tap target. A phone list row stays on `--ui-size-row`.
 
 ## Navigation
 

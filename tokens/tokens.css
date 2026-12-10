@@ -8,6 +8,8 @@
  * Any other value, or no attribute, stays dark.
  * Set data-density="compact" or data-density="comfortable" to switch density.
  * Set data-accent="teal|forest|copper" on any element to recolor that subtree.
+ * The nearest data-theme ancestor picks the accent values (@scope stops at
+ * the next opposite theme, including when both attributes share an element).
  * Alias tokens (link, selected, disabled, placeholder, chart, viz-seq) are
  * repeated on theme and accent selectors so a nested scope does not inherit
  * the ancestor's already-computed color.
@@ -166,6 +168,20 @@
   --ui-color-viz-sequential-6: #35615d;
   --ui-color-viz-sequential-7: #284946;
   --ui-color-viz-sequential-8: #1b3331;
+  --ui-color-shade-1-dark: #9cd3c8;
+  --ui-color-shade-1-light: #cee9e3;
+  --ui-color-shade-2-dark: #72c0b0;
+  --ui-color-shade-2-light: #a4d6cc;
+  --ui-color-shade-3-dark: #4ca996;
+  --ui-color-shade-3-light: #79c3b4;
+  --ui-color-shade-4-dark: #469b8a;
+  --ui-color-shade-4-light: #4ca996;
+  --ui-color-shade-5-dark: #337164;
+  --ui-color-shade-5-light: #2f6a5e;
+  --ui-color-shade-6-dark: #234d45;
+  --ui-color-shade-6-light: #234d45;
+  --ui-color-shade-ink-dark: #211f1a;
+  --ui-color-shade-ink-light: #f7f6f3;
   --ui-color-scrim: #0a0907b8;
   --ui-font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ui-font-family-mono: ui-monospace, "SF Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
@@ -218,6 +234,8 @@
   --ui-ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ui-size-focus-width: 2px;
   --ui-size-focus-offset: 2px;
+  --ui-size-track-row: 24px;
+  --ui-size-track-min: 240px;
   --ui-size-field-xs: 8rem;
   --ui-size-field-s: 12rem;
   --ui-size-field-m: 20rem;
@@ -233,6 +251,11 @@
   --ui-size-inspector-min: 280px;
   --ui-size-inspector-max: 560px;
   --ui-size-inspector-collapsed: 40px;
+  --ui-size-inspector-dock: 240px;
+  --ui-size-inspector-dock-min: 160px;
+  --ui-size-inspector-dock-max: 480px;
+  --ui-size-dialog-workspace: 72rem;
+  --ui-size-dialog-workspace-height: 90dvh;
   --ui-size-handle: 4px;
   --ui-size-handle-hit: 24px;
   --ui-size-tabbar: 48px;
@@ -309,6 +332,12 @@
   --ui-color-viz-8: var(--ui-color-viz-categorical-8-dark);
   --ui-color-viz-9: var(--ui-color-viz-categorical-9-dark);
   --ui-color-viz-10: var(--ui-color-viz-categorical-10-dark);
+  --ui-color-shade-1: var(--ui-color-shade-1-dark);
+  --ui-color-shade-2: var(--ui-color-shade-2-dark);
+  --ui-color-shade-3: var(--ui-color-shade-3-dark);
+  --ui-color-shade-4: var(--ui-color-shade-4-dark);
+  --ui-color-shade-5: var(--ui-color-shade-5-dark);
+  --ui-color-shade-6: var(--ui-color-shade-6-dark);
   --ui-shadow-1: 0px 1px 2px 0px #00000059;
   --ui-shadow-2: 0px 8px 24px 0px #00000066, 0px 0px 0px 1px #00000033;
   --ui-shadow-3: 0px 16px 48px 0px #00000080;
@@ -326,6 +355,12 @@
   --ui-color-viz-seq-6: var(--ui-color-viz-sequential-6);
   --ui-color-viz-seq-7: var(--ui-color-viz-sequential-7);
   --ui-color-viz-seq-8: var(--ui-color-viz-sequential-8);
+  --ui-color-shade-ink-1: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-2: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-3: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-4: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-5: var(--ui-color-shade-ink-light);
+  --ui-color-shade-ink-6: var(--ui-color-shade-ink-light);
   --ui-color-chart-grid: var(--ui-color-border-subtle);
   --ui-color-chart-axis: var(--ui-color-border-default);
   --ui-color-chart-label: var(--ui-color-text-secondary);
@@ -429,6 +464,12 @@
   --ui-color-viz-8: var(--ui-color-viz-categorical-8-dark);
   --ui-color-viz-9: var(--ui-color-viz-categorical-9-dark);
   --ui-color-viz-10: var(--ui-color-viz-categorical-10-dark);
+  --ui-color-shade-1: var(--ui-color-shade-1-dark);
+  --ui-color-shade-2: var(--ui-color-shade-2-dark);
+  --ui-color-shade-3: var(--ui-color-shade-3-dark);
+  --ui-color-shade-4: var(--ui-color-shade-4-dark);
+  --ui-color-shade-5: var(--ui-color-shade-5-dark);
+  --ui-color-shade-6: var(--ui-color-shade-6-dark);
   --ui-shadow-1: 0px 1px 2px 0px #00000059;
   --ui-shadow-2: 0px 8px 24px 0px #00000066, 0px 0px 0px 1px #00000033;
   --ui-shadow-3: 0px 16px 48px 0px #00000080;
@@ -446,6 +487,12 @@
   --ui-color-viz-seq-6: var(--ui-color-viz-sequential-6);
   --ui-color-viz-seq-7: var(--ui-color-viz-sequential-7);
   --ui-color-viz-seq-8: var(--ui-color-viz-sequential-8);
+  --ui-color-shade-ink-1: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-2: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-3: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-4: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-5: var(--ui-color-shade-ink-light);
+  --ui-color-shade-ink-6: var(--ui-color-shade-ink-light);
   --ui-color-chart-grid: var(--ui-color-border-subtle);
   --ui-color-chart-axis: var(--ui-color-border-default);
   --ui-color-chart-label: var(--ui-color-text-secondary);
@@ -521,6 +568,12 @@
   --ui-color-viz-8: var(--ui-color-viz-categorical-8-light);
   --ui-color-viz-9: var(--ui-color-viz-categorical-9-light);
   --ui-color-viz-10: var(--ui-color-viz-categorical-10-light);
+  --ui-color-shade-1: var(--ui-color-shade-1-light);
+  --ui-color-shade-2: var(--ui-color-shade-2-light);
+  --ui-color-shade-3: var(--ui-color-shade-3-light);
+  --ui-color-shade-4: var(--ui-color-shade-4-light);
+  --ui-color-shade-5: var(--ui-color-shade-5-light);
+  --ui-color-shade-6: var(--ui-color-shade-6-light);
   --ui-shadow-1: 0px 1px 2px 0px #1c1b1514, 0px 0px 0px 1px #1c1b150f;
   --ui-shadow-2: 0px 8px 24px 0px #1c1b151f, 0px 0px 0px 1px #1c1b1514;
   --ui-shadow-3: 0px 16px 40px 0px #1c1b1529, 0px 0px 0px 1px #1c1b151a;
@@ -538,6 +591,12 @@
   --ui-color-viz-seq-6: var(--ui-color-viz-sequential-6);
   --ui-color-viz-seq-7: var(--ui-color-viz-sequential-7);
   --ui-color-viz-seq-8: var(--ui-color-viz-sequential-8);
+  --ui-color-shade-ink-1: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-2: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-3: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-4: var(--ui-color-shade-ink-dark);
+  --ui-color-shade-ink-5: var(--ui-color-shade-ink-light);
+  --ui-color-shade-ink-6: var(--ui-color-shade-ink-light);
   --ui-color-chart-grid: var(--ui-color-border-subtle);
   --ui-color-chart-axis: var(--ui-color-border-default);
   --ui-color-chart-label: var(--ui-color-text-secondary);
@@ -642,43 +701,86 @@
   --ui-color-selected: var(--ui-color-accent-subtle);
 }
 
-[data-theme="light"] [data-accent="teal"],
-[data-theme="light"][data-accent="teal"] {
-  --ui-color-accent: var(--ui-color-accent-teal-solid-light);
-  --ui-color-accent-hover: var(--ui-color-accent-teal-hover-light);
-  --ui-color-accent-active: var(--ui-color-accent-teal-active-light);
-  --ui-color-accent-contrast: var(--ui-color-accent-teal-contrast-light);
-  --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-light);
-  --ui-color-accent-fg: var(--ui-color-accent-teal-fg-light);
-  --ui-color-accent-border: var(--ui-color-accent-teal-border-light);
-  --ui-color-link: var(--ui-color-accent-fg);
-  --ui-color-selected: var(--ui-color-accent-subtle);
+@scope ([data-theme="dark"]) to ([data-theme="light"]) {
+  :scope[data-accent="teal"],
+  [data-accent="teal"] {
+    --ui-color-accent: var(--ui-color-accent-teal-solid-dark);
+    --ui-color-accent-hover: var(--ui-color-accent-teal-hover-dark);
+    --ui-color-accent-active: var(--ui-color-accent-teal-active-dark);
+    --ui-color-accent-contrast: var(--ui-color-accent-teal-contrast-dark);
+    --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-dark);
+    --ui-color-accent-fg: var(--ui-color-accent-teal-fg-dark);
+    --ui-color-accent-border: var(--ui-color-accent-teal-border-dark);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
+
+  :scope[data-accent="forest"],
+  [data-accent="forest"] {
+    --ui-color-accent: var(--ui-color-accent-forest-solid-dark);
+    --ui-color-accent-hover: var(--ui-color-accent-forest-hover-dark);
+    --ui-color-accent-active: var(--ui-color-accent-forest-active-dark);
+    --ui-color-accent-contrast: var(--ui-color-accent-forest-contrast-dark);
+    --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-dark);
+    --ui-color-accent-fg: var(--ui-color-accent-forest-fg-dark);
+    --ui-color-accent-border: var(--ui-color-accent-forest-border-dark);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
+
+  :scope[data-accent="copper"],
+  [data-accent="copper"] {
+    --ui-color-accent: var(--ui-color-accent-copper-solid-dark);
+    --ui-color-accent-hover: var(--ui-color-accent-copper-hover-dark);
+    --ui-color-accent-active: var(--ui-color-accent-copper-active-dark);
+    --ui-color-accent-contrast: var(--ui-color-accent-copper-contrast-dark);
+    --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-dark);
+    --ui-color-accent-fg: var(--ui-color-accent-copper-fg-dark);
+    --ui-color-accent-border: var(--ui-color-accent-copper-border-dark);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
 }
 
-[data-theme="light"] [data-accent="forest"],
-[data-theme="light"][data-accent="forest"] {
-  --ui-color-accent: var(--ui-color-accent-forest-solid-light);
-  --ui-color-accent-hover: var(--ui-color-accent-forest-hover-light);
-  --ui-color-accent-active: var(--ui-color-accent-forest-active-light);
-  --ui-color-accent-contrast: var(--ui-color-accent-forest-contrast-light);
-  --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-light);
-  --ui-color-accent-fg: var(--ui-color-accent-forest-fg-light);
-  --ui-color-accent-border: var(--ui-color-accent-forest-border-light);
-  --ui-color-link: var(--ui-color-accent-fg);
-  --ui-color-selected: var(--ui-color-accent-subtle);
-}
+@scope ([data-theme="light"]) to ([data-theme="dark"]) {
+  :scope[data-accent="teal"],
+  [data-accent="teal"] {
+    --ui-color-accent: var(--ui-color-accent-teal-solid-light);
+    --ui-color-accent-hover: var(--ui-color-accent-teal-hover-light);
+    --ui-color-accent-active: var(--ui-color-accent-teal-active-light);
+    --ui-color-accent-contrast: var(--ui-color-accent-teal-contrast-light);
+    --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-light);
+    --ui-color-accent-fg: var(--ui-color-accent-teal-fg-light);
+    --ui-color-accent-border: var(--ui-color-accent-teal-border-light);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
 
-[data-theme="light"] [data-accent="copper"],
-[data-theme="light"][data-accent="copper"] {
-  --ui-color-accent: var(--ui-color-accent-copper-solid-light);
-  --ui-color-accent-hover: var(--ui-color-accent-copper-hover-light);
-  --ui-color-accent-active: var(--ui-color-accent-copper-active-light);
-  --ui-color-accent-contrast: var(--ui-color-accent-copper-contrast-light);
-  --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-light);
-  --ui-color-accent-fg: var(--ui-color-accent-copper-fg-light);
-  --ui-color-accent-border: var(--ui-color-accent-copper-border-light);
-  --ui-color-link: var(--ui-color-accent-fg);
-  --ui-color-selected: var(--ui-color-accent-subtle);
+  :scope[data-accent="forest"],
+  [data-accent="forest"] {
+    --ui-color-accent: var(--ui-color-accent-forest-solid-light);
+    --ui-color-accent-hover: var(--ui-color-accent-forest-hover-light);
+    --ui-color-accent-active: var(--ui-color-accent-forest-active-light);
+    --ui-color-accent-contrast: var(--ui-color-accent-forest-contrast-light);
+    --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-light);
+    --ui-color-accent-fg: var(--ui-color-accent-forest-fg-light);
+    --ui-color-accent-border: var(--ui-color-accent-forest-border-light);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
+
+  :scope[data-accent="copper"],
+  [data-accent="copper"] {
+    --ui-color-accent: var(--ui-color-accent-copper-solid-light);
+    --ui-color-accent-hover: var(--ui-color-accent-copper-hover-light);
+    --ui-color-accent-active: var(--ui-color-accent-copper-active-light);
+    --ui-color-accent-contrast: var(--ui-color-accent-copper-contrast-light);
+    --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-light);
+    --ui-color-accent-fg: var(--ui-color-accent-copper-fg-light);
+    --ui-color-accent-border: var(--ui-color-accent-copper-border-light);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
 }
 
 @media (prefers-color-scheme: light) {
@@ -751,6 +853,12 @@
     --ui-color-viz-8: var(--ui-color-viz-categorical-8-light);
     --ui-color-viz-9: var(--ui-color-viz-categorical-9-light);
     --ui-color-viz-10: var(--ui-color-viz-categorical-10-light);
+    --ui-color-shade-1: var(--ui-color-shade-1-light);
+    --ui-color-shade-2: var(--ui-color-shade-2-light);
+    --ui-color-shade-3: var(--ui-color-shade-3-light);
+    --ui-color-shade-4: var(--ui-color-shade-4-light);
+    --ui-color-shade-5: var(--ui-color-shade-5-light);
+    --ui-color-shade-6: var(--ui-color-shade-6-light);
     --ui-shadow-1: 0px 1px 2px 0px #1c1b1514, 0px 0px 0px 1px #1c1b150f;
     --ui-shadow-2: 0px 8px 24px 0px #1c1b151f, 0px 0px 0px 1px #1c1b1514;
     --ui-shadow-3: 0px 16px 40px 0px #1c1b1529, 0px 0px 0px 1px #1c1b151a;
@@ -768,50 +876,58 @@
     --ui-color-viz-seq-6: var(--ui-color-viz-sequential-6);
     --ui-color-viz-seq-7: var(--ui-color-viz-sequential-7);
     --ui-color-viz-seq-8: var(--ui-color-viz-sequential-8);
+    --ui-color-shade-ink-1: var(--ui-color-shade-ink-dark);
+    --ui-color-shade-ink-2: var(--ui-color-shade-ink-dark);
+    --ui-color-shade-ink-3: var(--ui-color-shade-ink-dark);
+    --ui-color-shade-ink-4: var(--ui-color-shade-ink-dark);
+    --ui-color-shade-ink-5: var(--ui-color-shade-ink-light);
+    --ui-color-shade-ink-6: var(--ui-color-shade-ink-light);
     --ui-color-chart-grid: var(--ui-color-border-subtle);
     --ui-color-chart-axis: var(--ui-color-border-default);
     --ui-color-chart-label: var(--ui-color-text-secondary);
     --ui-color-chart-tick: var(--ui-color-text-tertiary);
   }
-  :root[data-theme="system"] [data-accent="teal"],
-  :root[data-theme="system"][data-accent="teal"] {
-    --ui-color-accent: var(--ui-color-accent-teal-solid-light);
-    --ui-color-accent-hover: var(--ui-color-accent-teal-hover-light);
-    --ui-color-accent-active: var(--ui-color-accent-teal-active-light);
-    --ui-color-accent-contrast: var(--ui-color-accent-teal-contrast-light);
-    --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-light);
-    --ui-color-accent-fg: var(--ui-color-accent-teal-fg-light);
-    --ui-color-accent-border: var(--ui-color-accent-teal-border-light);
-    --ui-color-link: var(--ui-color-accent-fg);
-    --ui-color-selected: var(--ui-color-accent-subtle);
-  }
 
-  :root[data-theme="system"] [data-accent="forest"],
-  :root[data-theme="system"][data-accent="forest"] {
-    --ui-color-accent: var(--ui-color-accent-forest-solid-light);
-    --ui-color-accent-hover: var(--ui-color-accent-forest-hover-light);
-    --ui-color-accent-active: var(--ui-color-accent-forest-active-light);
-    --ui-color-accent-contrast: var(--ui-color-accent-forest-contrast-light);
-    --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-light);
-    --ui-color-accent-fg: var(--ui-color-accent-forest-fg-light);
-    --ui-color-accent-border: var(--ui-color-accent-forest-border-light);
-    --ui-color-link: var(--ui-color-accent-fg);
-    --ui-color-selected: var(--ui-color-accent-subtle);
-  }
+  @scope (:root[data-theme="system"]) to ([data-theme="dark"]) {
+    :scope[data-accent="teal"],
+    [data-accent="teal"] {
+      --ui-color-accent: var(--ui-color-accent-teal-solid-light);
+      --ui-color-accent-hover: var(--ui-color-accent-teal-hover-light);
+      --ui-color-accent-active: var(--ui-color-accent-teal-active-light);
+      --ui-color-accent-contrast: var(--ui-color-accent-teal-contrast-light);
+      --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-light);
+      --ui-color-accent-fg: var(--ui-color-accent-teal-fg-light);
+      --ui-color-accent-border: var(--ui-color-accent-teal-border-light);
+      --ui-color-link: var(--ui-color-accent-fg);
+      --ui-color-selected: var(--ui-color-accent-subtle);
+    }
 
-  :root[data-theme="system"] [data-accent="copper"],
-  :root[data-theme="system"][data-accent="copper"] {
-    --ui-color-accent: var(--ui-color-accent-copper-solid-light);
-    --ui-color-accent-hover: var(--ui-color-accent-copper-hover-light);
-    --ui-color-accent-active: var(--ui-color-accent-copper-active-light);
-    --ui-color-accent-contrast: var(--ui-color-accent-copper-contrast-light);
-    --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-light);
-    --ui-color-accent-fg: var(--ui-color-accent-copper-fg-light);
-    --ui-color-accent-border: var(--ui-color-accent-copper-border-light);
-    --ui-color-link: var(--ui-color-accent-fg);
-    --ui-color-selected: var(--ui-color-accent-subtle);
-  }
+    :scope[data-accent="forest"],
+    [data-accent="forest"] {
+      --ui-color-accent: var(--ui-color-accent-forest-solid-light);
+      --ui-color-accent-hover: var(--ui-color-accent-forest-hover-light);
+      --ui-color-accent-active: var(--ui-color-accent-forest-active-light);
+      --ui-color-accent-contrast: var(--ui-color-accent-forest-contrast-light);
+      --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-light);
+      --ui-color-accent-fg: var(--ui-color-accent-forest-fg-light);
+      --ui-color-accent-border: var(--ui-color-accent-forest-border-light);
+      --ui-color-link: var(--ui-color-accent-fg);
+      --ui-color-selected: var(--ui-color-accent-subtle);
+    }
 
+    :scope[data-accent="copper"],
+    [data-accent="copper"] {
+      --ui-color-accent: var(--ui-color-accent-copper-solid-light);
+      --ui-color-accent-hover: var(--ui-color-accent-copper-hover-light);
+      --ui-color-accent-active: var(--ui-color-accent-copper-active-light);
+      --ui-color-accent-contrast: var(--ui-color-accent-copper-contrast-light);
+      --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-light);
+      --ui-color-accent-fg: var(--ui-color-accent-copper-fg-light);
+      --ui-color-accent-border: var(--ui-color-accent-copper-border-light);
+      --ui-color-link: var(--ui-color-accent-fg);
+      --ui-color-selected: var(--ui-color-accent-subtle);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

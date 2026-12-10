@@ -64,6 +64,28 @@
       <h2 class="section-title">Categorical</h2>
       <div class="swatches" id="viz"></div>
     </section>
+    <section>
+      <h2 class="section-title">Shaded category</h2>
+      <p class="lead">One hue, six steps. The ink on each step clears 4.5:1. A family of rates uses this pattern instead of the sequential chart ramp.</p>
+      <div class="shade-row">
+        <div class="shade-chip" style="background:var(--ui-color-shade-1);color:var(--ui-color-shade-ink-1)"><strong>Step 1</strong><span>Lightest</span></div>
+        <div class="shade-chip" style="background:var(--ui-color-shade-2);color:var(--ui-color-shade-ink-2)"><strong>Step 2</strong><span>Low</span></div>
+        <div class="shade-chip" style="background:var(--ui-color-shade-3);color:var(--ui-color-shade-ink-3)"><strong>Step 3</strong><span>Mid</span></div>
+        <div class="shade-chip" style="background:var(--ui-color-shade-4);color:var(--ui-color-shade-ink-4)"><strong>Step 4</strong><span>High</span></div>
+        <div class="shade-chip" style="background:var(--ui-color-shade-5);color:var(--ui-color-shade-ink-5)"><strong>Step 5</strong><span>Higher</span></div>
+        <div class="shade-chip" style="background:var(--ui-color-shade-6);color:var(--ui-color-shade-ink-6)"><strong>Step 6</strong><span>Darkest</span></div>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">Status overlay</h2>
+      <p class="lead">Two labels may share the danger hue when both mean a person still has to act. A conflict sits on top as a hatch or an outline. The word and the icon stay.</p>
+      <div class="row">
+        <span class="chip chip-danger"><span data-icon="x"></span>Declined</span>
+        <span class="chip chip-danger"><span data-icon="alert"></span>Cancelled</span>
+        <span class="chip chip-danger chip-hatch"><span data-icon="alert"></span>Conflict</span>
+        <span class="chip chip-warning chip-outline"><span data-icon="help"></span>Overlap</span>
+      </div>
+    </section>
     <section class="card">
       <h2>Type scale</h2>
       <div id="type"></div>
@@ -86,7 +108,7 @@
     </section>
     <section>
       <h2 class="section-title">Nested scopes</h2>
-      <p class="lead">A nested theme and a nested accent re-resolve link, selected, disabled text, and the chart grid. They do not keep the page's computed color.</p>
+      <p class="lead">A nested theme and a nested accent re-resolve link, selected, disabled text, and the chart grid. The nearest data-theme chooses the copper colors, including when a theme sits between the page and the accent and when both attributes share an element.</p>
       <div class="grid-2" id="scopes">
         <div class="card" id="scope-page">
           <h2>This page</h2>
@@ -108,6 +130,43 @@
           <h2>Nested copper</h2>
           <p><a href="#scopes">Link</a></p>
           <p class="scope-selected">Selected row</p>
+          <span class="scope-solid"></span>
+          <p class="meta" data-readout></p>
+        </div>
+        <div class="card" data-theme="light">
+          <h2>Light, then dark, then copper</h2>
+          <div class="card" data-theme="dark">
+            <div id="scope-lda" data-accent="copper">
+              <p><a href="#scopes">Link</a></p>
+              <p class="scope-selected">Selected row</p>
+              <span class="scope-solid"></span>
+              <p class="meta" data-readout></p>
+            </div>
+          </div>
+        </div>
+        <div class="card" data-theme="dark">
+          <h2>Dark, then light, then copper</h2>
+          <div class="card" data-theme="light">
+            <div id="scope-dla" data-accent="copper">
+              <p><a href="#scopes">Link</a></p>
+              <p class="scope-selected">Selected row</p>
+              <span class="scope-solid"></span>
+              <p class="meta" data-readout></p>
+            </div>
+          </div>
+        </div>
+        <div class="card" id="scope-same-dark" data-theme="dark" data-accent="copper">
+          <h2>Dark and copper together</h2>
+          <p><a href="#scopes">Link</a></p>
+          <p class="scope-selected">Selected row</p>
+          <span class="scope-solid"></span>
+          <p class="meta" data-readout></p>
+        </div>
+        <div class="card" id="scope-same-light" data-theme="light" data-accent="copper">
+          <h2>Light and copper together</h2>
+          <p><a href="#scopes">Link</a></p>
+          <p class="scope-selected">Selected row</p>
+          <span class="scope-solid"></span>
           <p class="meta" data-readout></p>
         </div>
       </div>
@@ -160,33 +219,50 @@
       themePanel.dataset.theme = nested;
       themePanel.querySelector("h2").textContent = nested === "light" ? "Nested light" : "Nested dark";
       const reads = {};
-      for (const id of ["scope-page", "scope-theme", "scope-accent"]) {
+      for (const id of ["scope-page", "scope-theme", "scope-accent", "scope-lda", "scope-dla", "scope-same-dark", "scope-same-light"]) {
         const root = document.getElementById(id);
         const link = getComputedStyle(root.querySelector("a")).color;
         const selected = getComputedStyle(root.querySelector(".scope-selected")).backgroundColor;
+        const solidEl = root.querySelector(".scope-solid");
         const disabledEl = root.querySelector(".scope-disabled");
         const gridEl = root.querySelector(".scope-grid");
         reads[id] = {
           link,
           selected,
+          solid: solidEl ? getComputedStyle(solidEl).backgroundColor : "",
           disabled: disabledEl ? getComputedStyle(disabledEl).color : "",
           grid: gridEl ? getComputedStyle(gridEl).borderTopColor : "",
         };
-        root.querySelector("[data-readout]").textContent = `link ${link}`;
+        root.querySelector("[data-readout]").textContent = solidEl ? `link ${link} · solid ${reads[id].solid}` : `link ${link}`;
       }
       const page = reads["scope-page"];
       const theme = reads["scope-theme"];
       const accent = reads["scope-accent"];
+      const darkCopper = reads["scope-same-dark"];
+      const lightCopper = reads["scope-same-light"];
+      const nestedDark = reads["scope-lda"];
+      const nestedLight = reads["scope-dla"];
+      const pageCopper = pageTheme === "light" ? lightCopper : darkCopper;
       const ok = page.link !== theme.link
         && page.disabled !== theme.disabled
         && page.grid !== theme.grid
         && page.link !== accent.link
-        && page.selected !== accent.selected;
+        && page.selected !== accent.selected
+        && accent.link === pageCopper.link
+        && accent.solid === pageCopper.solid
+        && nestedDark.link === darkCopper.link
+        && nestedDark.solid === darkCopper.solid
+        && nestedDark.selected === darkCopper.selected
+        && nestedLight.link === lightCopper.link
+        && nestedLight.solid === lightCopper.solid
+        && nestedLight.selected === lightCopper.selected
+        && darkCopper.link !== lightCopper.link
+        && darkCopper.solid !== lightCopper.solid;
       const result = document.getElementById("scope-result");
       result.dataset.ok = ok ? "true" : "false";
       result.textContent = ok
-        ? "Nested theme and copper resolve link, selected, disabled text, and the chart grid away from this page."
-        : "Nested scopes still match the page. Alias tokens did not re-resolve.";
+        ? "The nearest theme wins: light then dark then copper matches dark copper, dark then light then copper matches light copper, and the same element follows its own theme."
+        : "A nested accent kept the wrong theme. The nearest data-theme did not win.";
     }
 
     function render() {

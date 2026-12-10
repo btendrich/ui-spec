@@ -4,13 +4,29 @@ The inspector shows the current selection. It is the place for fields, status, a
 
 ## Desktop
 
-At `lg` and up the inspector **must** be a docked column on the trailing edge (right in LTR).
+At `lg` and up the inspector **must** be a docked column on the trailing edge (right in LTR) for lists, tables, and forms.
 
-- Default width 360px, min 280px, max 560px, clamped so the main region keeps 320px. See [Layout](layout.md).
+- Default width `--ui-size-inspector` (360px), min `--ui-size-inspector-min` (280px), max `--ui-size-inspector-max` (560px), clamped so the main region keeps 320px. See [Layout](layout.md).
 - The user **may** resize it. The width **must** persist per user.
-- Collapsing it leaves a 40px rail with an expand control and a vertical label. Collapsing is separate from Close.
+- Collapsing it leaves a 40px rail (`--ui-size-inspector-collapsed`) with an expand control and a vertical label. Collapsing is separate from Close.
 - Close clears the selection and shows the empty state. It does not unmount the column. The layout **must not** jump when the selection goes from one object to none.
 - When nothing is selected, the panel stays at its width and shows an empty state: what this panel is for, and how to select something. No illustration is required.
+
+## Bottom dock
+
+A horizontal timeline or track view, where width is the scarce axis, **may** dock the inspector on the bottom edge instead of the trailing column. Lists, tables, and forms keep the column.
+
+```
+┌ top bar ──────────────────────────────────────────────┐
+│ tracks                                                │
+│ inspector, full width of the track view               │
+├ footer ───────────────────────────────────────────────┤
+```
+
+- Default height `--ui-size-inspector-dock` (240px), min `--ui-size-inspector-dock-min` (160px), max `--ui-size-inspector-dock-max` (480px). The max is also clamped so the track region keeps `--ui-size-track-min` (240px).
+- Resize uses the same handle rules as the column, on the vertical axis. The height **must** persist per user, separately from the column width.
+- Collapse leaves the same 40px rail, as a horizontal bar with an expand control and a label. Close still clears the selection and leaves the dock mounted at its height.
+- The header, empty state, fields, and save rules are the same as the column. The body scrolls. The header does not.
 
 ## Header
 

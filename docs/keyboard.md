@@ -24,6 +24,7 @@ Sticky bars **must not** hide the ring. See [Layout](layout.md).
 - Do not use Alt as the only modifier. It belongs to the platform and to character input.
 - A single-key shortcut **must not** fire while focus is in an input, textarea, select, or contenteditable, or while a dialog, alert dialog, or menu is open.
 - `{mod}` shortcuts **may** fire in a text field when they are the standard edit keys (C, V, X, Z, A) or a command palette (`{mod}+K`).
+- `{mod}+Z` undoes and `{mod}+Shift+Z` redoes when the view has an [undo stack](destructive.md#undo-stack). Both belong in the Edit group of the cheat sheet.
 - `?` opens the shortcut cheat sheet for the current view. The sheet is a dialog. It groups shortcuts by Navigate, Edit, and View.
 - The footer **may** show at most three context hints for the current focus. Hints are short: "Enter edit".
 
