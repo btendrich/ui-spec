@@ -92,12 +92,18 @@ export function renderCss(root) {
       .join("\n");
   }
 
-  const systemAccent = ACCENT_PRESETS.map((preset) =>
-    block(
-      `:root[data-theme="system"] [data-accent="${preset}"],\n:root[data-theme="system"][data-accent="${preset}"]`,
-      accentLight(preset),
-    ),
-  ).join("\n");
+  // @scope stops at the next opposite theme, so the nearest data-theme wins
+  // in every order. An unscoped rule is the dark default (no theme ancestor).
+  // :scope covers data-accent on the same element as data-theme.
+  function accentScope(rootSelector, limitSelector, values) {
+    const rules = ACCENT_PRESETS.map((preset) =>
+      block(
+        `:scope[data-accent="${preset}"],\n[data-accent="${preset}"]`,
+        values(preset),
+      ),
+    ).join("\n");
+    return `@scope (${rootSelector}) to (${limitSelector}) {\n${indent(rules, 2)}}`;
+  }
 
   const sections = [
     `/* ui-spec tokens 1.0.0
@@ -110,6 +116,8 @@ export function renderCss(root) {
  * Any other value, or no attribute, stays dark.
  * Set data-density="compact" or data-density="comfortable" to switch density.
  * Set data-accent="teal|forest|copper" on any element to recolor that subtree.
+ * The nearest data-theme ancestor picks the accent values (@scope stops at
+ * the next opposite theme, including when both attributes share an element).
  * Alias tokens (link, selected, disabled, placeholder, chart, viz-seq) are
  * repeated on theme and accent selectors so a nested scope does not inherit
  * the ancestor's already-computed color.
@@ -121,14 +129,12 @@ export function renderCss(root) {
     block('[data-density="compact"]', compact),
     block('[data-density="comfortable"]', comfortable),
     ...ACCENT_PRESETS.map((preset) => block(`[data-accent="${preset}"]`, accentDark(preset))),
-    ...ACCENT_PRESETS.map((preset) =>
-      block(
-        `[data-theme="light"] [data-accent="${preset}"],\n[data-theme="light"][data-accent="${preset}"]`,
-        accentLight(preset),
-      ),
-    ),
+    accentScope('[data-theme="dark"]', '[data-theme="light"]', accentDark),
+    accentScope('[data-theme="light"]', '[data-theme="dark"]', accentLight),
     `@media (prefers-color-scheme: light) {\n${indent(
-      block(":root[data-theme=\"system\"]", ["  color-scheme: light;", ...light]) + systemAccent,
+      block(":root[data-theme=\"system\"]", ["  color-scheme: light;", ...light]) +
+        "\n" +
+        accentScope(':root[data-theme="system"]', '[data-theme="dark"]', accentLight),
       2,
     )}\n}`,
     `@media (prefers-reduced-motion: reduce) {
@@ -157,6 +163,23 @@ function blockBody(css, marker) {
   return css.slice(start + 1, end);
 }
 
+function scopeBlock(css, header) {
+  const marker = `@scope ${header}`;
+  const at = css.indexOf(marker);
+  if (at < 0) return "";
+  const open = css.indexOf("{", at);
+  if (open < 0) return "";
+  let depth = 0;
+  for (let i = open; i < css.length; i++) {
+    if (css[i] === "{") depth += 1;
+    else if (css[i] === "}") {
+      depth -= 1;
+      if (depth === 0) return css.slice(open + 1, i);
+    }
+  }
+  return "";
+}
+
 function assertNestedAliases(css) {
   const themeAliases = [
     "--ui-color-text-disabled: var(--ui-color-text-tertiary);",
@@ -175,27 +198,54 @@ function assertNestedAliases(css) {
     "--ui-color-selected: var(--ui-color-accent-subtle);",
   ];
   const themeScopes = ['[data-theme="dark"] {', '[data-theme="light"] {', ':root[data-theme="system"] {'];
-  const accentScopes = [
-    '[data-accent="copper"] {',
-    '[data-theme="light"][data-accent="copper"]',
-    ':root[data-theme="system"] [data-accent="copper"]',
+  const nearestScopes = [
+    {
+      header: '([data-theme="dark"]) to ([data-theme="light"])',
+      solid: "--ui-color-accent: var(--ui-color-accent-copper-solid-dark);",
+    },
+    {
+      header: '([data-theme="light"]) to ([data-theme="dark"])',
+      solid: "--ui-color-accent: var(--ui-color-accent-copper-solid-light);",
+    },
+    {
+      header: '(:root[data-theme="system"]) to ([data-theme="dark"])',
+      solid: "--ui-color-accent: var(--ui-color-accent-copper-solid-light);",
+    },
   ];
   const missing = [];
+  if (/\[data-theme="(?:light|dark)"\]\s*\[data-accent=/.test(css)) {
+    missing.push("descendant [data-theme] [data-accent] matches any ancestor theme");
+  }
   for (const marker of themeScopes) {
     const body = blockBody(css, marker);
     for (const line of themeAliases) {
       if (!body.includes(line)) missing.push(`${marker} missing ${line}`);
     }
   }
-  for (const marker of accentScopes) {
-    const body = blockBody(css, marker);
+  const unscoped = blockBody(css, '[data-accent="copper"] {');
+  for (const line of accentAliases) {
+    if (!unscoped.includes(line)) missing.push(`[data-accent="copper"] missing ${line}`);
+  }
+  if (!unscoped.includes("--ui-color-accent: var(--ui-color-accent-copper-solid-dark);")) {
+    missing.push('[data-accent="copper"] must default to the dark preset');
+  }
+  for (const scope of nearestScopes) {
+    const body = scopeBlock(css, scope.header);
+    if (!body) {
+      missing.push(`missing @scope ${scope.header}`);
+      continue;
+    }
+    if (!body.includes(':scope[data-accent="copper"]')) {
+      missing.push(`@scope (${scope.header}) missing same-element copper`);
+    }
+    if (!body.includes(scope.solid)) missing.push(`@scope (${scope.header}) missing ${scope.solid}`);
     for (const line of accentAliases) {
-      if (!body.includes(line)) missing.push(`${marker} missing ${line}`);
+      if (!body.includes(line)) missing.push(`@scope (${scope.header}) missing ${line}`);
     }
   }
   if (missing.length) {
     console.error(missing.join("\n"));
-    console.error("Nested theme and accent scopes must redeclare alias tokens.");
+    console.error("The nearest data-theme must choose accent colors, and nested scopes must redeclare alias tokens.");
     process.exit(1);
   }
 }

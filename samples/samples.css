@@ -701,6 +701,13 @@ table.data tbody tr:focus-visible td:first-child { box-shadow: inset var(--ui-si
   padding: var(--ui-space-1) var(--ui-space-2);
   border-radius: var(--ui-radius-sm);
 }
+.scope-solid {
+  display: inline-block;
+  width: var(--ui-space-6);
+  height: var(--ui-space-4);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-color-accent);
+}
 .scope-disabled { color: var(--ui-color-text-disabled); }
 .scope-grid { border-top: var(--ui-border-width-strong) solid var(--ui-color-chart-grid); padding-top: var(--ui-space-2); }
 

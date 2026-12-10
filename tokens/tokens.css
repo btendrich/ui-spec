@@ -8,6 +8,8 @@
  * Any other value, or no attribute, stays dark.
  * Set data-density="compact" or data-density="comfortable" to switch density.
  * Set data-accent="teal|forest|copper" on any element to recolor that subtree.
+ * The nearest data-theme ancestor picks the accent values (@scope stops at
+ * the next opposite theme, including when both attributes share an element).
  * Alias tokens (link, selected, disabled, placeholder, chart, viz-seq) are
  * repeated on theme and accent selectors so a nested scope does not inherit
  * the ancestor's already-computed color.
@@ -642,43 +644,86 @@
   --ui-color-selected: var(--ui-color-accent-subtle);
 }
 
-[data-theme="light"] [data-accent="teal"],
-[data-theme="light"][data-accent="teal"] {
-  --ui-color-accent: var(--ui-color-accent-teal-solid-light);
-  --ui-color-accent-hover: var(--ui-color-accent-teal-hover-light);
-  --ui-color-accent-active: var(--ui-color-accent-teal-active-light);
-  --ui-color-accent-contrast: var(--ui-color-accent-teal-contrast-light);
-  --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-light);
-  --ui-color-accent-fg: var(--ui-color-accent-teal-fg-light);
-  --ui-color-accent-border: var(--ui-color-accent-teal-border-light);
-  --ui-color-link: var(--ui-color-accent-fg);
-  --ui-color-selected: var(--ui-color-accent-subtle);
+@scope ([data-theme="dark"]) to ([data-theme="light"]) {
+  :scope[data-accent="teal"],
+  [data-accent="teal"] {
+    --ui-color-accent: var(--ui-color-accent-teal-solid-dark);
+    --ui-color-accent-hover: var(--ui-color-accent-teal-hover-dark);
+    --ui-color-accent-active: var(--ui-color-accent-teal-active-dark);
+    --ui-color-accent-contrast: var(--ui-color-accent-teal-contrast-dark);
+    --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-dark);
+    --ui-color-accent-fg: var(--ui-color-accent-teal-fg-dark);
+    --ui-color-accent-border: var(--ui-color-accent-teal-border-dark);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
+
+  :scope[data-accent="forest"],
+  [data-accent="forest"] {
+    --ui-color-accent: var(--ui-color-accent-forest-solid-dark);
+    --ui-color-accent-hover: var(--ui-color-accent-forest-hover-dark);
+    --ui-color-accent-active: var(--ui-color-accent-forest-active-dark);
+    --ui-color-accent-contrast: var(--ui-color-accent-forest-contrast-dark);
+    --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-dark);
+    --ui-color-accent-fg: var(--ui-color-accent-forest-fg-dark);
+    --ui-color-accent-border: var(--ui-color-accent-forest-border-dark);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
+
+  :scope[data-accent="copper"],
+  [data-accent="copper"] {
+    --ui-color-accent: var(--ui-color-accent-copper-solid-dark);
+    --ui-color-accent-hover: var(--ui-color-accent-copper-hover-dark);
+    --ui-color-accent-active: var(--ui-color-accent-copper-active-dark);
+    --ui-color-accent-contrast: var(--ui-color-accent-copper-contrast-dark);
+    --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-dark);
+    --ui-color-accent-fg: var(--ui-color-accent-copper-fg-dark);
+    --ui-color-accent-border: var(--ui-color-accent-copper-border-dark);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
 }
 
-[data-theme="light"] [data-accent="forest"],
-[data-theme="light"][data-accent="forest"] {
-  --ui-color-accent: var(--ui-color-accent-forest-solid-light);
-  --ui-color-accent-hover: var(--ui-color-accent-forest-hover-light);
-  --ui-color-accent-active: var(--ui-color-accent-forest-active-light);
-  --ui-color-accent-contrast: var(--ui-color-accent-forest-contrast-light);
-  --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-light);
-  --ui-color-accent-fg: var(--ui-color-accent-forest-fg-light);
-  --ui-color-accent-border: var(--ui-color-accent-forest-border-light);
-  --ui-color-link: var(--ui-color-accent-fg);
-  --ui-color-selected: var(--ui-color-accent-subtle);
-}
+@scope ([data-theme="light"]) to ([data-theme="dark"]) {
+  :scope[data-accent="teal"],
+  [data-accent="teal"] {
+    --ui-color-accent: var(--ui-color-accent-teal-solid-light);
+    --ui-color-accent-hover: var(--ui-color-accent-teal-hover-light);
+    --ui-color-accent-active: var(--ui-color-accent-teal-active-light);
+    --ui-color-accent-contrast: var(--ui-color-accent-teal-contrast-light);
+    --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-light);
+    --ui-color-accent-fg: var(--ui-color-accent-teal-fg-light);
+    --ui-color-accent-border: var(--ui-color-accent-teal-border-light);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
 
-[data-theme="light"] [data-accent="copper"],
-[data-theme="light"][data-accent="copper"] {
-  --ui-color-accent: var(--ui-color-accent-copper-solid-light);
-  --ui-color-accent-hover: var(--ui-color-accent-copper-hover-light);
-  --ui-color-accent-active: var(--ui-color-accent-copper-active-light);
-  --ui-color-accent-contrast: var(--ui-color-accent-copper-contrast-light);
-  --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-light);
-  --ui-color-accent-fg: var(--ui-color-accent-copper-fg-light);
-  --ui-color-accent-border: var(--ui-color-accent-copper-border-light);
-  --ui-color-link: var(--ui-color-accent-fg);
-  --ui-color-selected: var(--ui-color-accent-subtle);
+  :scope[data-accent="forest"],
+  [data-accent="forest"] {
+    --ui-color-accent: var(--ui-color-accent-forest-solid-light);
+    --ui-color-accent-hover: var(--ui-color-accent-forest-hover-light);
+    --ui-color-accent-active: var(--ui-color-accent-forest-active-light);
+    --ui-color-accent-contrast: var(--ui-color-accent-forest-contrast-light);
+    --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-light);
+    --ui-color-accent-fg: var(--ui-color-accent-forest-fg-light);
+    --ui-color-accent-border: var(--ui-color-accent-forest-border-light);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
+
+  :scope[data-accent="copper"],
+  [data-accent="copper"] {
+    --ui-color-accent: var(--ui-color-accent-copper-solid-light);
+    --ui-color-accent-hover: var(--ui-color-accent-copper-hover-light);
+    --ui-color-accent-active: var(--ui-color-accent-copper-active-light);
+    --ui-color-accent-contrast: var(--ui-color-accent-copper-contrast-light);
+    --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-light);
+    --ui-color-accent-fg: var(--ui-color-accent-copper-fg-light);
+    --ui-color-accent-border: var(--ui-color-accent-copper-border-light);
+    --ui-color-link: var(--ui-color-accent-fg);
+    --ui-color-selected: var(--ui-color-accent-subtle);
+  }
 }
 
 @media (prefers-color-scheme: light) {
@@ -773,45 +818,47 @@
     --ui-color-chart-label: var(--ui-color-text-secondary);
     --ui-color-chart-tick: var(--ui-color-text-tertiary);
   }
-  :root[data-theme="system"] [data-accent="teal"],
-  :root[data-theme="system"][data-accent="teal"] {
-    --ui-color-accent: var(--ui-color-accent-teal-solid-light);
-    --ui-color-accent-hover: var(--ui-color-accent-teal-hover-light);
-    --ui-color-accent-active: var(--ui-color-accent-teal-active-light);
-    --ui-color-accent-contrast: var(--ui-color-accent-teal-contrast-light);
-    --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-light);
-    --ui-color-accent-fg: var(--ui-color-accent-teal-fg-light);
-    --ui-color-accent-border: var(--ui-color-accent-teal-border-light);
-    --ui-color-link: var(--ui-color-accent-fg);
-    --ui-color-selected: var(--ui-color-accent-subtle);
-  }
 
-  :root[data-theme="system"] [data-accent="forest"],
-  :root[data-theme="system"][data-accent="forest"] {
-    --ui-color-accent: var(--ui-color-accent-forest-solid-light);
-    --ui-color-accent-hover: var(--ui-color-accent-forest-hover-light);
-    --ui-color-accent-active: var(--ui-color-accent-forest-active-light);
-    --ui-color-accent-contrast: var(--ui-color-accent-forest-contrast-light);
-    --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-light);
-    --ui-color-accent-fg: var(--ui-color-accent-forest-fg-light);
-    --ui-color-accent-border: var(--ui-color-accent-forest-border-light);
-    --ui-color-link: var(--ui-color-accent-fg);
-    --ui-color-selected: var(--ui-color-accent-subtle);
-  }
+  @scope (:root[data-theme="system"]) to ([data-theme="dark"]) {
+    :scope[data-accent="teal"],
+    [data-accent="teal"] {
+      --ui-color-accent: var(--ui-color-accent-teal-solid-light);
+      --ui-color-accent-hover: var(--ui-color-accent-teal-hover-light);
+      --ui-color-accent-active: var(--ui-color-accent-teal-active-light);
+      --ui-color-accent-contrast: var(--ui-color-accent-teal-contrast-light);
+      --ui-color-accent-subtle: var(--ui-color-accent-teal-subtle-light);
+      --ui-color-accent-fg: var(--ui-color-accent-teal-fg-light);
+      --ui-color-accent-border: var(--ui-color-accent-teal-border-light);
+      --ui-color-link: var(--ui-color-accent-fg);
+      --ui-color-selected: var(--ui-color-accent-subtle);
+    }
 
-  :root[data-theme="system"] [data-accent="copper"],
-  :root[data-theme="system"][data-accent="copper"] {
-    --ui-color-accent: var(--ui-color-accent-copper-solid-light);
-    --ui-color-accent-hover: var(--ui-color-accent-copper-hover-light);
-    --ui-color-accent-active: var(--ui-color-accent-copper-active-light);
-    --ui-color-accent-contrast: var(--ui-color-accent-copper-contrast-light);
-    --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-light);
-    --ui-color-accent-fg: var(--ui-color-accent-copper-fg-light);
-    --ui-color-accent-border: var(--ui-color-accent-copper-border-light);
-    --ui-color-link: var(--ui-color-accent-fg);
-    --ui-color-selected: var(--ui-color-accent-subtle);
-  }
+    :scope[data-accent="forest"],
+    [data-accent="forest"] {
+      --ui-color-accent: var(--ui-color-accent-forest-solid-light);
+      --ui-color-accent-hover: var(--ui-color-accent-forest-hover-light);
+      --ui-color-accent-active: var(--ui-color-accent-forest-active-light);
+      --ui-color-accent-contrast: var(--ui-color-accent-forest-contrast-light);
+      --ui-color-accent-subtle: var(--ui-color-accent-forest-subtle-light);
+      --ui-color-accent-fg: var(--ui-color-accent-forest-fg-light);
+      --ui-color-accent-border: var(--ui-color-accent-forest-border-light);
+      --ui-color-link: var(--ui-color-accent-fg);
+      --ui-color-selected: var(--ui-color-accent-subtle);
+    }
 
+    :scope[data-accent="copper"],
+    [data-accent="copper"] {
+      --ui-color-accent: var(--ui-color-accent-copper-solid-light);
+      --ui-color-accent-hover: var(--ui-color-accent-copper-hover-light);
+      --ui-color-accent-active: var(--ui-color-accent-copper-active-light);
+      --ui-color-accent-contrast: var(--ui-color-accent-copper-contrast-light);
+      --ui-color-accent-subtle: var(--ui-color-accent-copper-subtle-light);
+      --ui-color-accent-fg: var(--ui-color-accent-copper-fg-light);
+      --ui-color-accent-border: var(--ui-color-accent-copper-border-light);
+      --ui-color-link: var(--ui-color-accent-fg);
+      --ui-color-selected: var(--ui-color-accent-subtle);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
