@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!-- data-default-density is sample-only. It is not a spec attribute.
+     This page opens in comfortable density until the visitor picks one. Apps set data-density. -->
+<html lang="en" data-ui-spec="1.0.0" data-default-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Mobile — UI Spec</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="samples.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var t = q.get("theme") || localStorage.getItem("ui-spec.sample.theme") || "dark";
+      var fallback = document.documentElement.getAttribute("data-default-density") || "compact";
+      var d = q.get("density") || localStorage.getItem("ui-spec.sample.density") || fallback;
+      if (t !== "light" && t !== "dark" && t !== "system") t = "dark";
+      if (d !== "compact" && d !== "comfortable") d = fallback;
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-density", d);
+    })();
+  </script>
+</head>
+<body>
+  <header class="specbar">
+    <a class="specbar-brand" href="index.html">UI Spec <span>1.0.0</span></a>
+    <nav class="specbar-nav" aria-label="Samples">
+      <a href="foundations.html">Foundations</a>
+      <a href="buttons-controls.html">Controls</a>
+      <a href="forms.html">Forms</a>
+      <a href="tables.html">Tables</a>
+      <a href="overlays.html">Overlays</a>
+      <a href="app-shell.html">App shell</a>
+      <a href="mobile.html" aria-current="page">Mobile</a>
+    </nav>
+    <div class="specbar-toggles">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="dark">Dark</button>
+        <button type="button" data-set-theme="light">Light</button>
+      </div>
+      <div class="seg" role="group" aria-label="Density">
+        <button type="button" data-set-density="compact">Compact</button>
+        <button type="button" data-set-density="comfortable">Comfortable</button>
+      </div>
+    </div>
+  </header>
+  <div class="stage">
+    <div class="phone" id="phone">
+      <header class="phone-top">
+        <div style="flex:1">
+          <div class="meta" style="letter-spacing: var(--ui-font-tracking-wide)">Fieldbook</div>
+          <h1 style="font-size: var(--ui-font-size-xl)">Offers</h1>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" id="summary" aria-label="Summary"><span data-icon="info"></span></button>
+        <button type="button" class="btn btn-ghost btn-icon" id="refresh" aria-label="Refresh"><span data-icon="refresh"></span></button>
+      </header>
+      <div class="phone-body" id="scroller">
+        <div class="ptr" id="ptr">Pull to refresh</div>
+        <div id="list"></div>
+      </div>
+      <nav class="tabbar" aria-label="Primary">
+        <button type="button" class="tab" data-tab="Home"><span data-icon="home"></span>Home</button>
+        <button type="button" class="tab" data-tab="Schedule"><span data-icon="calendar"></span>Schedule</button>
+        <button type="button" class="tab" data-tab="Offers" aria-current="page"><span data-icon="bell"></span>Offers</button>
+        <button type="button" class="tab" data-tab="Time"><span data-icon="clock"></span>Time</button>
+        <button type="button" class="tab" data-tab="Account"><span data-icon="user"></span>Account</button>
+      </nav>
+    </div>
+  </div>
+  <script src="samples.js"></script>
+  <script>
+    const OFFERS = [
+      { id: 1, title: "Floor lead", when: "Tue, Nov 10 · 2:00pm–6:00pm", place: "North hall", note: "South door." },
+      { id: 2, title: "Audio", when: "Wed, Nov 11 · 4:00pm–10:00pm", place: "Studio B", note: "" },
+      { id: 3, title: "Rigger", when: "Thu, Nov 12 · 9:00am–1:00pm", place: "Dock", note: "Call time is firm." },
+    ];
+    const list = document.getElementById("list");
+    const phone = document.getElementById("phone");
+
+    function render() {
+      list.replaceChildren();
+      OFFERS.forEach((offer) => {
+        const row = document.createElement("div");
+        row.className = "m-row";
+        row.innerHTML = `
+          <div class="m-row-actions">
+            <button type="button" class="yes">Accept</button>
+            <button type="button" class="no">Decline</button>
+          </div>
+          <div class="m-row-face">
+            <button type="button" class="m-main">
+              <strong>${offer.title}</strong>
+              <span class="meta tabular">${offer.when}</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" data-accept>Accept</button>
+            <button type="button" class="btn btn-ghost btn-icon" aria-label="More actions for ${offer.title}" data-more>${UI.icon("more")}</button>
+          </div>`;
+        const face = row.querySelector(".m-row-face");
+        let startX = 0;
+        let dx = 0;
+        let tracking = false;
+        let dragged = false;
+        face.addEventListener("pointerdown", (event) => {
+          if (event.target.closest("button:not(.m-main)")) return;
+          startX = event.clientX;
+          tracking = true;
+          dragged = false;
+        });
+        face.addEventListener("pointermove", (event) => {
+          if (!tracking) return;
+          dx = Math.min(0, Math.max(-176, event.clientX - startX));
+          if (dx < -8) dragged = true;
+          face.style.transform = `translateX(${dx}px)`;
+        });
+        face.addEventListener("pointerup", () => {
+          tracking = false;
+          if (dx < -72) face.style.transform = "translateX(-176px)";
+          else face.style.transform = "translateX(0)";
+          dx = 0;
+        });
+        face.addEventListener("pointercancel", () => { tracking = false; });
+        row.querySelector(".yes").addEventListener("click", () => act(offer, "accept"));
+        row.querySelector(".no").addEventListener("click", () => act(offer, "decline"));
+        row.querySelector("[data-accept]").addEventListener("click", () => act(offer, "accept"));
+        row.querySelector("[data-more]").addEventListener("click", () => {
+          UI.openDialog({
+            size: "sm",
+            title: offer.title,
+            description: offer.when,
+            actions: [
+              { label: "Cancel", variant: "secondary", autofocus: true },
+              { label: "Decline", variant: "danger", onClick: () => act(offer, "decline") },
+              { label: "Accept", variant: "primary", onClick: () => act(offer, "accept") },
+            ],
+          });
+        });
+        row.querySelector(".m-main").addEventListener("click", () => {
+          if (dragged) { dragged = false; return; }
+          openPush(offer);
+        });
+        list.append(row);
+      });
+    }
+
+    function act(offer, kind) {
+      if (navigator.vibrate && !matchMedia("(prefers-reduced-motion: reduce)").matches) navigator.vibrate(10);
+      UI.toast(kind === "accept" ? `Accepted ${offer.title}.` : `Declined ${offer.title}.`, kind === "accept" ? "success" : "warning");
+    }
+
+    function openPush(offer) {
+      const view = document.createElement("div");
+      view.className = "push";
+      view.innerHTML = `
+        <header class="phone-top">
+          <button type="button" class="btn btn-ghost" id="back">${UI.icon("chevronLeft")} Back</button>
+          <div style="flex:1"><div class="meta">Shift</div><h2>${offer.title}</h2></div>
+        </header>
+        <div style="padding: var(--ui-space-4); display:flex; flex-direction:column; gap: var(--ui-space-4); overflow:auto">
+          <p class="tabular">${offer.when}</p>
+          <p class="muted">${offer.place}</p>
+          <label class="field"><span class="label" for="m-note">Note</span>
+            <textarea class="control" id="m-note">${offer.note}</textarea>
+            <span class="save-state" id="m-save" role="status"></span>
+          </label>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="m-accept">Accept</button>
+            <button type="button" class="btn btn-danger" id="m-decline">Decline</button>
+          </div>
+        </div>`;
+      phone.append(view);
+      [...phone.children].forEach((child) => { if (child !== view) child.inert = true; });
+      view.querySelector("#back").addEventListener("click", () => {
+        view.remove();
+        [...phone.children].forEach((child) => { child.inert = false; });
+      });
+      view.querySelector("#back").focus();
+      const note = view.querySelector("#m-note");
+      note.addEventListener("blur", () => {
+        const state = view.querySelector("#m-save");
+        state.textContent = "Saving…";
+        window.setTimeout(() => { offer.note = note.value; state.textContent = "Saved"; }, 400);
+      });
+      function closePush() {
+        view.remove();
+        [...phone.children].forEach((child) => { child.inert = false; });
+      }
+      view.querySelector("#m-accept").addEventListener("click", () => { act(offer, "accept"); closePush(); });
+      view.querySelector("#m-decline").addEventListener("click", () => { act(offer, "decline"); closePush(); });
+    }
+
+    document.getElementById("summary").addEventListener("click", () => {
+      const layer = document.createElement("div");
+      layer.className = "sheet-layer";
+      layer.innerHTML = `
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+          <div class="grab"></div>
+          <div class="row" style="justify-content:space-between">
+            <h2 id="sheet-title">Today</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="sheet-close">Close</button>
+          </div>
+          <p>${OFFERS.length} offers waiting.</p>
+          <p class="muted tabular">${OFFERS[0].when}</p>
+          <button type="button" class="btn btn-primary" id="sheet-open">Open first offer</button>
+        </div>`;
+      phone.append(layer);
+      [...phone.children].forEach((child) => { if (child !== layer) child.inert = true; });
+      const close = () => {
+        layer.remove();
+        [...phone.children].forEach((child) => { child.inert = false; });
+      };
+      layer.querySelector("#sheet-close").addEventListener("click", close);
+      layer.querySelector("#sheet-close").focus();
+      layer.querySelector("#sheet-open").addEventListener("click", () => { close(); openPush(OFFERS[0]); });
+      layer.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") { event.preventDefault(); close(); return; }
+        if (event.key !== "Tab") return;
+        const nodes = UI.focusables(layer);
+        if (!nodes.length) { event.preventDefault(); return; }
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      });
+    });
+
+    const scroller = document.getElementById("scroller");
+    const ptr = document.getElementById("ptr");
+    let pullStart = null;
+    scroller.addEventListener("pointerdown", (event) => {
+      if (scroller.scrollTop > 0) return;
+      pullStart = event.clientY;
+    });
+    scroller.addEventListener("pointermove", (event) => {
+      if (pullStart == null || scroller.scrollTop > 0) return;
+      const dist = Math.max(0, Math.min(96, event.clientY - pullStart));
+      ptr.style.height = `${dist}px`;
+      ptr.textContent = dist > 64 ? "Release to refresh" : "Pull to refresh";
+    });
+    scroller.addEventListener("pointerup", () => {
+      if (pullStart == null) return;
+      const height = ptr.getBoundingClientRect().height;
+      pullStart = null;
+      if (height > 64) {
+        ptr.style.height = "36px";
+        ptr.textContent = "Refreshing…";
+        window.setTimeout(() => { ptr.style.height = "0"; render(); UI.toast("Offers updated.", "success"); }, 700);
+      } else ptr.style.height = "0";
+    });
+    document.getElementById("refresh").addEventListener("click", () => {
+      ptr.style.height = "36px";
+      ptr.textContent = "Refreshing…";
+      window.setTimeout(() => { ptr.style.height = "0"; UI.toast("Offers updated.", "success"); }, 600);
+    });
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((peer) => peer.removeAttribute("aria-current"));
+        tab.setAttribute("aria-current", "page");
+        document.querySelector(".phone-top h1").textContent = tab.dataset.tab === "Offers" ? "Offers" : tab.dataset.tab;
+      });
+    });
+    render();
+  </script>
+</body>
+</html>

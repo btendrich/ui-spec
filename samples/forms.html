@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-spec="1.0.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Forms — UI Spec</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="samples.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var t = q.get("theme") || localStorage.getItem("ui-spec.sample.theme") || "dark";
+      var fallback = document.documentElement.getAttribute("data-default-density") || "compact";
+      var d = q.get("density") || localStorage.getItem("ui-spec.sample.density") || fallback;
+      if (t !== "light" && t !== "dark" && t !== "system") t = "dark";
+      if (d !== "compact" && d !== "comfortable") d = fallback;
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-density", d);
+    })();
+  </script>
+</head>
+<body>
+  <header class="specbar">
+    <a class="specbar-brand" href="index.html">UI Spec <span>1.0.0</span></a>
+    <nav class="specbar-nav" aria-label="Samples">
+      <a href="foundations.html">Foundations</a>
+      <a href="buttons-controls.html">Controls</a>
+      <a href="forms.html" aria-current="page">Forms</a>
+      <a href="tables.html">Tables</a>
+      <a href="overlays.html">Overlays</a>
+      <a href="app-shell.html">App shell</a>
+      <a href="mobile.html">Mobile</a>
+    </nav>
+    <div class="specbar-toggles">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="dark">Dark</button>
+        <button type="button" data-set-theme="light">Light</button>
+      </div>
+      <div class="seg" role="group" aria-label="Density">
+        <button type="button" data-set-density="compact">Compact</button>
+        <button type="button" data-set-density="comfortable">Comfortable</button>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <p class="meta"><a href="tables.html" id="back">Back to people</a></p>
+      <h1>Add a person</h1>
+      <p class="lead">Labels sit above the field. Required fields use an asterisk. Save is explicit, and leaving with unsaved edits asks first.</p>
+    </div>
+    <form class="card form" id="person-form" novalidate style="max-width: 40rem">
+      <div class="summary" id="summary" hidden tabindex="-1">
+        <strong>Fix the fields below.</strong>
+        <ul id="summary-list"></ul>
+      </div>
+      <div class="row" style="align-items:flex-start">
+        <div class="field w-m">
+          <label class="label" for="given">Given name<abbr class="req" title="required">*</abbr><span class="vh">required</span></label>
+          <input class="control" id="given" name="given" autocomplete="given-name" value="Mina" required aria-describedby="given-help">
+          <p class="help" id="given-help">The name you greet them with.</p>
+        </div>
+        <div class="field w-m">
+          <label class="label" for="family">Family name<abbr class="req" title="required">*</abbr><span class="vh">required</span></label>
+          <input class="control" id="family" name="family" autocomplete="family-name" value="Adler" required>
+        </div>
+      </div>
+      <div class="field w-m">
+        <label class="label" for="preferred">Preferred name</label>
+        <input class="control" id="preferred" name="preferred" autocomplete="nickname" placeholder="Only if it differs">
+      </div>
+      <div class="field w-m">
+        <label class="label" for="email">Email<abbr class="req" title="required">*</abbr><span class="vh">required</span></label>
+        <input class="control" id="email" name="email" type="email" autocomplete="email" value="mina.adler@example.com" required aria-describedby="email-help">
+        <p class="help" id="email-help">Used for the offer message.</p>
+      </div>
+      <div class="row" style="align-items:flex-start">
+        <div class="field w-s">
+          <label class="label" for="role">Role<abbr class="req" title="required">*</abbr><span class="vh">required</span></label>
+          <span class="select-wrap">
+            <select class="control" id="role" name="role" required>
+              <option value="">Choose a role</option>
+              <option selected>Floor lead</option>
+              <option>Rigger</option>
+              <option>Audio</option>
+            </select>
+            <span data-icon="chevron"></span>
+          </span>
+        </div>
+        <div class="field w-s">
+          <label class="label" for="start">Start date<abbr class="req" title="required">*</abbr><span class="vh">required</span></label>
+          <input class="control" id="start" name="start" type="date" value="2026-11-10" required>
+        </div>
+        <div class="field w-xs">
+          <label class="label" for="time">Start</label>
+          <input class="control" id="time" name="time" value="2:00pm" inputmode="text" aria-describedby="time-help">
+          <p class="help" id="time-help">Like 2:00pm.</p>
+        </div>
+      </div>
+      <div class="field w-xs">
+        <label class="label" for="hours">Hours</label>
+        <input class="control num" id="hours" name="hours" inputmode="decimal" value="8.50">
+      </div>
+      <div class="field w-full">
+        <label class="label" for="notes">Notes</label>
+        <textarea class="control" id="notes" name="notes">Covers the south door on weeknights.</textarea>
+      </div>
+      <fieldset class="group">
+        <legend>After they are added</legend>
+        <label class="check"><input type="checkbox" name="notify" checked> Send an offer</label>
+        <label class="check"><input type="checkbox" name="list"> Add to the weekday list</label>
+      </fieldset>
+      <div class="field w-m">
+        <label class="label" for="code">Employee code</label>
+        <input class="control" id="code" value="A-104" readonly aria-readonly="true">
+        <p class="help">Read-only. The value is copied with the form, and it can be selected.</p>
+      </div>
+      <div class="form-actions">
+        <span class="dirty-note" id="dirty" hidden>Unsaved changes</span>
+        <button type="button" class="btn btn-ghost" id="cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add person</button>
+      </div>
+    </form>
+  </main>
+  <script src="samples.js"></script>
+  <script>
+    const form = document.getElementById("person-form");
+    const summary = document.getElementById("summary");
+    const summaryList = document.getElementById("summary-list");
+    const dirtyNote = document.getElementById("dirty");
+    const initial = new FormData(form);
+    const touched = new Set();
+
+    function snapshot() {
+      return new URLSearchParams(new FormData(form)).toString();
+    }
+    let saved = snapshot();
+    function isDirty() { return snapshot() !== saved; }
+    function paintDirty() { dirtyNote.hidden = !isDirty(); }
+
+    const rules = {
+      given: (value) => value.trim() ? "" : "Enter a given name.",
+      family: (value) => value.trim() ? "" : "Enter a family name.",
+      email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? "" : "Enter an email like name@example.com.",
+      role: (value) => value ? "" : "Choose a role.",
+      start: (value) => value ? "" : "Enter a start date.",
+      time: (value) => !value || /^([1-9]|1[0-2]):[0-5]\d(am|pm)$/.test(value) ? "" : "Enter a time like 2:00pm.",
+    };
+
+    function fieldError(input, message) {
+      const field = input.closest(".field");
+      let node = field.querySelector(".field-error");
+      if (!message) {
+        input.removeAttribute("aria-invalid");
+        if (node) node.remove();
+        const described = (input.getAttribute("aria-describedby") || "").split(" ").filter((id) => id && !id.endsWith("-error"));
+        if (described.length) input.setAttribute("aria-describedby", described.join(" "));
+        else input.removeAttribute("aria-describedby");
+        return;
+      }
+      input.setAttribute("aria-invalid", "true");
+      if (!node) {
+        node = document.createElement("p");
+        node.className = "field-error";
+        node.id = `${input.id}-error`;
+        field.append(node);
+      }
+      node.textContent = message;
+      const ids = new Set((input.getAttribute("aria-describedby") || "").split(" ").filter(Boolean));
+      ids.add(node.id);
+      input.setAttribute("aria-describedby", [...ids].join(" "));
+    }
+
+    function validateField(input) {
+      const rule = rules[input.name];
+      const message = rule ? rule(input.value) : "";
+      fieldError(input, message);
+      return message;
+    }
+
+    function validateAll() {
+      const errors = [];
+      form.querySelectorAll("input, select, textarea").forEach((input) => {
+        if (!rules[input.name]) return;
+        const message = validateField(input);
+        if (message) errors.push({ id: input.id, label: input.labels?.[0]?.textContent?.replace("*", "").replace("required", "").trim() || input.name, message });
+      });
+      summary.hidden = errors.length === 0;
+      summaryList.replaceChildren();
+      errors.forEach((error) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `#${error.id}`;
+        link.textContent = `${error.label}: ${error.message}`;
+        item.append(link);
+        summaryList.append(item);
+      });
+      return errors;
+    }
+
+    form.addEventListener("focusout", (event) => {
+      const input = event.target;
+      if (!input.name || !rules[input.name]) return;
+      touched.add(input.name);
+      validateField(input);
+    });
+    form.addEventListener("input", (event) => {
+      paintDirty();
+      const input = event.target;
+      if (touched.has(input.name) || input.getAttribute("aria-invalid") === "true") validateField(input);
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const errors = validateAll();
+      if (errors.length) {
+        summary.focus();
+        return;
+      }
+      const button = form.querySelector('[type="submit"]');
+      button.disabled = true;
+      button.textContent = "Adding…";
+      window.setTimeout(() => {
+        button.disabled = false;
+        button.textContent = "Add person";
+        saved = snapshot();
+        paintDirty();
+        UI.toast("Mina Adler added.", "success");
+      }, 700);
+    });
+
+    function guard(event) {
+      if (!isDirty()) return;
+      event.preventDefault();
+      UI.openDialog({
+        alert: true,
+        size: "sm",
+        title: "Discard unsaved changes?",
+        description: "The person has not been added.",
+        actions: [
+          { label: "Keep editing", variant: "secondary", autofocus: true },
+          { label: "Discard", variant: "danger", onClick: () => { form.reset(); paintDirty(); } },
+        ],
+      });
+    }
+    document.getElementById("back").addEventListener("click", guard);
+    document.getElementById("cancel").addEventListener("click", (event) => {
+      if (!isDirty()) { form.reset(); return; }
+      guard(event);
+    });
+  </script>
+</body>
+</html>
